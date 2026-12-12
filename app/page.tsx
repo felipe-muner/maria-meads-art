@@ -137,17 +137,18 @@ function Hero() {
               </span>
             </h1>
           </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-7 max-w-[32rem] text-[17px] leading-relaxed text-white/65 sm:text-lg">
+          {/* On phones the buttons come straight after the title, so they show without scrolling. */}
+          <Reveal delay={160} className="order-2 lg:order-none">
+            <p className="mt-8 max-w-[32rem] lg:mt-7 text-[17px] leading-relaxed text-white/65 sm:text-lg">
               {HERO.intro}
             </p>
           </Reveal>
-          <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
+          <Reveal delay={240} className="order-1 mt-8 flex flex-wrap items-center gap-3 lg:order-none lg:mt-9">
             <a
               href={whatsappLink(SOUL_PORTRAIT_ASK)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-14 items-center gap-3 rounded-full bg-[#e9b44c] px-7 text-base font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
+              className="cta-ring group relative inline-flex h-14 items-center gap-3 rounded-full bg-[#e9b44c] px-7 text-base font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
             >
               <MessageCircle className="size-5" />
               Ask about a soul portrait
@@ -160,7 +161,7 @@ function Hero() {
               See the works <ArrowDownRight className="size-5" />
             </a>
           </Reveal>
-          <Reveal delay={360} className="mt-12">
+          <Reveal delay={360} className="order-3 mt-12 lg:order-none">
             <dl className="grid max-w-[36rem] grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-6 sm:grid-cols-3">
               {STATS.map((s) => (
                 <div key={s.l} className="flex flex-col gap-1">

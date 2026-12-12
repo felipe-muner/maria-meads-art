@@ -101,3 +101,40 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-recede, .scroll-progress { animation: none; }
 }
+
+/* ── The main button: a ring in her colours slowly circling it, with a soft glow ── */
+@property --cta-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes cta-spin {
+  to { --cta-angle: 360deg; }
+}
+.cta-ring::before,
+.cta-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--cta-angle), #e9b44c, #ef6f8b, #9b6ff2, #42c8c0, #e9b44c);
+  animation: cta-spin 3.5s linear infinite;
+  pointer-events: none;
+}
+/* The ring: only the 3px outside the button shows. */
+.cta-ring::before {
+  padding: 3px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* The glow behind it. */
+.cta-ring::after {
+  z-index: -1;
+  filter: blur(14px);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-ring::before, .cta-ring::after { animation: none; }
+}
+
