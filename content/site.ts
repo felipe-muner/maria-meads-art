@@ -255,7 +255,7 @@ export const PROCESS = [
   {
     step: "01",
     title: "The listening",
-    body: "We talk about your story: the animals that keep turning up, the places you feel held. Bring one photo you love.",
+    body: "Message me on WhatsApp and I send you ten questions about your story: the places, symbols and colours that hold you.",
   },
   {
     step: "02",
@@ -329,7 +329,7 @@ export const COLLECTORS = [
 export const FAQ = [
   {
     q: "What do you need from me for a soul portrait?",
-    a: "One photograph you love, and a little of your story. The animals, the landscape and the symbols we find together.",
+    a: "Your answers to ten questions about your story, which I send you on WhatsApp. The animals, the landscape and the colours come from them.",
   },
   {
     q: "How long does a commission take?",
@@ -344,3 +344,77 @@ export const FAQ = [
     a: "I use paint mixed with fabric medium and heat-seal the artwork. Hand wash it gently to keep it looking its best.",
   },
 ] as const;
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  SOUL PORTRAIT QUESTIONS
+//
+//  The page mariameadsart.com/your-soul-portrait. Nothing on the site links to
+//  it and Google does not list it: you send the link on WhatsApp. Add
+//  ?for= and a first name to greet the person by name, for example
+//  mariameadsart.com/your-soul-portrait?for=Anna
+//  When they press send, their answers arrive in your WhatsApp as one message.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** The message visitors send you when they tap "Ask about a soul portrait". */
+export const SOUL_PORTRAIT_ASK = "Hi Maria! I'd love a soul portrait. How does it work?";
+
+/** A word or colour visitors can tap to add to an answer. */
+export interface Choice {
+  label: string;
+  /** Shows the choice as a swatch of this colour. */
+  colour?: string;
+}
+
+export interface SoulQuestion {
+  /** A short title. It heads this answer in the WhatsApp message you receive. */
+  short: string;
+  question: string;
+  /** Optional words or colours to tap. Visitors can still write their own. */
+  choices?: readonly Choice[];
+}
+
+export const SOUL_QUESTIONS: readonly SoulQuestion[] = [
+  { short: "Purpose", question: "What does “purpose” mean to you right now?" },
+  { short: "Aligned & at peace", question: "When you feel most aligned or at peace, where are you and what are you doing?" },
+  {
+    short: "Symbols, animals & elements",
+    question: "What symbols, animals, or elements (fire, water, mountain, etc.) make you feel strong or grounded?",
+    choices: ["Fire", "Water", "Earth", "Air", "Mountain", "Ocean", "Forest", "Moon", "Sun", "Stars", "Lotus", "Wolf", "Eagle", "Lion", "Snake", "Butterfly", "Elephant", "Peacock", "Owl"].map(
+      (label) => ({ label }),
+    ),
+  },
+  { short: "My true self", question: "Is there a time in your life when you felt completely connected to your true self? What did that feel like?" },
+  { short: "When I lose direction", question: "What motivates or inspires you when you lose direction?" },
+  { short: "Calm & inner peace", question: "What brings you a sense of calm and inner peace?" },
+  { short: "My soul as a place", question: "If you could describe your soul as a place, what would it look like?" },
+  {
+    short: "Colours",
+    question: "Are there colors that make you feel empowered, safe, or inspired?",
+    choices: [
+      { label: "Gold", colour: "#e2b04a" },
+      { label: "Amber", colour: "#f08a3c" },
+      { label: "Coral", colour: "#f0726b" },
+      { label: "Rose", colour: "#e86a9a" },
+      { label: "Magenta", colour: "#c2459a" },
+      { label: "Violet", colour: "#8f63e8" },
+      { label: "Indigo", colour: "#4250c0" },
+      { label: "Ocean blue", colour: "#2f86c9" },
+      { label: "Turquoise", colour: "#3cc3bd" },
+      { label: "Emerald", colour: "#2fa36b" },
+      { label: "Sage", colour: "#9bb38a" },
+      { label: "Earth", colour: "#9a6a44" },
+      { label: "Crimson", colour: "#b8323f" },
+      { label: "Pearl", colour: "#efe7da" },
+      { label: "Silver", colour: "#b9bcc4" },
+      { label: "Midnight", colour: "#1d2340" },
+    ],
+  },
+  {
+    short: "Qualities to strengthen",
+    question: "What values or qualities do you most want to strengthen within yourself right now?",
+    choices: ["Courage", "Trust", "Love", "Clarity", "Patience", "Joy", "Freedom", "Compassion", "Creativity", "Self-worth", "Balance", "Strength"].map(
+      (label) => ({ label }),
+    ),
+  },
+  { short: "A message from my higher self", question: "If your higher self could send you a message through this painting, what would it say?" },
+];

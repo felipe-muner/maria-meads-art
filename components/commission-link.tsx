@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { SOUL_PORTRAIT_TIERS } from "@/content/site";
 import { startCommission, type CommissionStart } from "./events";
+import { whatsappLink } from "./whatsapp";
 
 /** A link to the commission form that also preselects it on the way. */
 export function CommissionLink({
@@ -21,7 +22,7 @@ export function CommissionLink({
   );
 }
 
-/** Soul-portrait sizes as three canvases on a wall; each one starts the form. */
+/** Soul-portrait sizes as three canvases on a wall; each one asks Maria about it on WhatsApp. */
 export function Tiers() {
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -45,12 +46,14 @@ export function Tiers() {
               </div>
             )}
           </dl>
-          <CommissionLink
-            start={{ type: "Soul portrait", size: `${tier.name} · ${tier.size}` }}
+          <a
+            href={whatsappLink(`Hi Maria! I'd love a soul portrait, ${tier.name} (${tier.size}). How does it work?`)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 text-sm font-semibold text-white/85 transition-colors hover:border-[#e9b44c] hover:text-[#e9b44c]"
           >
-            Start with this one <ArrowRight className="size-4" />
-          </CommissionLink>
+            <MessageCircle className="size-4" /> Ask about this one <ArrowRight className="size-4" />
+          </a>
         </article>
       ))}
     </div>

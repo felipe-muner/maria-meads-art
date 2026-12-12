@@ -24,3 +24,16 @@ To see it on your computer while you edit: `npm run dev`.
 The commission form has no server. It opens a WhatsApp chat with Maria (`ARTIST.whatsapp`) with
 the visitor's message already typed. If `ARTIST.whatsapp` is empty it opens an email when
 `ARTIST.email` is filled in, and otherwise copies the message and opens an Instagram chat.
+
+## Soul portrait questions
+
+The page `/your-soul-portrait` is hidden: nothing on the site links to it, search engines are asked
+not to list it, and it is not in the sitemap. Maria sends the link on WhatsApp to people who ask
+about a soul portrait (the "Ask about a soul portrait" buttons open that WhatsApp question).
+
+- Add `?for=` and a first name to greet them: `mariameadsart.com/your-soul-portrait?for=Anna`
+- The questions, and the words and colours people can tap, are `SOUL_QUESTIONS` in `content/site.ts`
+- Answers are saved in the visitor's own browser as they go, and nowhere else
+- At the end, WhatsApp opens with all the answers in one message to Maria; they press send
+
+WhatsApp links use `api.whatsapp.com/send`, not `wa.me`: the `wa.me` redirect garbles emoji.

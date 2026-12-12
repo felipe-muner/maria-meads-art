@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MapPin, Palette, ShoppingBag } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Palette, ShoppingBag } from "lucide-react";
 import { CommissionForm } from "@/components/commission-form";
 import { CommissionLink, Tiers } from "@/components/commission-link";
 import { HeroStage } from "@/components/hero-stage";
@@ -7,7 +7,7 @@ import { InstagramIcon } from "@/components/instagram-icon";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WorksGrid } from "@/components/works-grid";
-import { ABOUT, ARTIST, COLLECTORS, FAQ, OBJECTS, PRINTS, PROCESS, STUDIO_GALLERY, WORKS } from "@/content/site";
+import { ABOUT, ARTIST, COLLECTORS, FAQ, OBJECTS, PRINTS, PROCESS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
 
 const ORIGINALS = WORKS.filter((w) => w.series !== "Wearable art").length;
 const WEARABLES = WORKS.filter((w) => w.series === "Wearable art").length;
@@ -137,13 +137,16 @@ function Hero() {
             </p>
           </Reveal>
           <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
-            <CommissionLink
-              start={{ type: "Soul portrait" }}
+            <a
+              href={whatsappLink(SOUL_PORTRAIT_ASK)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex h-14 items-center gap-3 rounded-full bg-[#e9b44c] px-7 text-base font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
             >
-              Commission a soul portrait
+              <MessageCircle className="size-5" />
+              Ask about a soul portrait
               <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-            </CommissionLink>
+            </a>
             <a
               href="#works"
               className="inline-flex h-14 items-center gap-2 rounded-full border border-white/15 px-6 text-base text-white/85 transition-colors hover:border-[#e9b44c] hover:text-[#e9b44c]"
@@ -248,6 +251,21 @@ function SoulPortraits() {
                 </Reveal>
               ))}
             </ol>
+            <Reveal delay={200} className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <a
+                href={whatsappLink(SOUL_PORTRAIT_ASK)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-[#e9b44c] px-7 text-base font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
+              >
+                <MessageCircle className="size-5" />
+                Ask how it works
+                <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+              </a>
+              <p className="max-w-xs text-sm leading-relaxed text-white/50">
+                On WhatsApp. I reply with ten questions about your story, and paint your portrait from your answers.
+              </p>
+            </Reveal>
           </div>
           <Reveal delay={120} from="right" className="relative">
             <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">

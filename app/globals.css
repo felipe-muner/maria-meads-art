@@ -43,7 +43,15 @@ body {
   animation: marquee var(--marquee-duration, 36s) linear infinite;
 }
 
+/* Each step of the soul portrait questions rises in gently. */
+@keyframes soul-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.soul-rise { animation: soul-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  .soul-rise { animation: none; }
 }
