@@ -55,9 +55,9 @@ function SectionHead({ kicker, title, aside }: { kicker: string; title: React.Re
   );
 }
 
-/** Maria's logo, redrawn light on the dark page (the original is public/brand/logo-original.jpg). */
+/** Maria's logo exactly as she made it, as a round badge (public/brand/logo.png, from logo-original.jpg). */
 function Logo({ className = "size-10", priority = false }: { className?: string; priority?: boolean }) {
-  return <Image src="/brand/logo-light.png" alt="" width={512} height={512} priority={priority} className={`shrink-0 ${className}`} />;
+  return <Image src="/brand/logo.png" alt="" width={512} height={512} priority={priority} className={`shrink-0 ${className}`} />;
 }
 
 export default function Home() {

@@ -163,7 +163,7 @@ export function SoulQuestionnaire() {
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#120d14]/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
           <a href="/" className="flex items-center gap-3">
-            <Image src="/brand/logo-light.png" alt="" width={512} height={512} priority className="size-10 shrink-0" />
+            <Image src="/brand/logo.png" alt="" width={512} height={512} priority className="size-10 shrink-0" />
             <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
           </a>
           {stage.kind === "question" ? (
