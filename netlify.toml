@@ -1,0 +1,9 @@
+# Netlify reads this file by itself: nothing to set by hand.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The site is plain files, so Netlify's Next.js server adapter is not needed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource/gloock/400.css";
+@import "@fontsource-variable/outfit";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+@theme inline {
+  --color-night: #120d14;
+  --color-plum: #1c1420;
+  --color-ink: #f3ead9;
+  --color-gold: #e9b44c;
+  --color-rose: #ef6f8b;
+  --color-violet: #9b6ff2;
+  --color-teal: #42c8c0;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gloock", ui-serif, Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+html {
+  background: #120d14;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #120d14;
+  color: #f3ead9;
+}
+
+::selection {
+  background: #e9b44c;
+  color: #120d14;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 36s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+}
