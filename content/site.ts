@@ -251,25 +251,41 @@ export const SOUL_PORTRAIT_TIERS: readonly Tier[] = [
   { name: "Round", size: "Round canvas", note: "A mandala composition inside a circle" },
 ];
 
+/** The picture before the soul-portrait steps start, and again at the end. */
+export const SOUL_PORTRAIT_COVER = {
+  image: "/art/gentle-earthling.jpg",
+  alt: "Gentle Earthling, a soul portrait in leaves and butterflies",
+  caption: "Gentle Earthling · a soul portrait",
+};
+
+/** The four steps. Each picture shows while its step is read. */
 export const PROCESS = [
   {
     step: "01",
     title: "The listening",
+    image: "/art/studio-2.jpg",
+    alt: "Finished canvases on easels in front of a window",
     body: "Message me on WhatsApp and I send you ten questions about your story: the places, symbols and colours that hold you.",
   },
   {
     step: "02",
     title: "Sketch & symbols",
+    image: "/art/prayer.jpg",
+    alt: "Prayer for a New Earth, black and white linework",
     body: "The composition comes first, so the painting means what you need it to mean before a drop of colour.",
   },
   {
     step: "03",
     title: "Layers",
+    image: "/art/detail-coral.jpg",
+    alt: "Close detail of coral and shell from Balance",
     body: "Colour goes on slowly, layer over layer, until the painting starts to glow.",
   },
   {
     step: "04",
     title: "Unveiling",
+    image: "/art/gentle-earthling.jpg",
+    alt: "Gentle Earthling, a finished soul portrait",
     body: "Your finished portrait, signed and on its way home to you.",
   },
 ] as const;

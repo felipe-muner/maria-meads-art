@@ -7,6 +7,7 @@ import { Eraser, Sparkles } from "lucide-react";
 import { useWebglStage } from "./use-webgl-stage";
 import { HERO_WORKS } from "@/content/site";
 import { useWorkChoice } from "./events";
+import { useHeroCovered } from "./pinned-hero";
 
 /* WebGL is client-only and heavy — keep it off the SSR path. */
 const PaintScene = dynamic(() => import("./paint-scene"), { ssr: false, loading: () => null });
@@ -20,6 +21,8 @@ const SRCS = HERO_WORKS.map((w) => w.image);
  */
 export function HeroStage() {
   const { ref, inView, reduced, webgl } = useWebglStage();
+  // Pinned behind the page on large screens: rest the canvas once the page has covered it.
+  const covered = useHeroCovered();
   const [index, setIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [clearToken, setClearToken] = useState(0);
@@ -54,7 +57,7 @@ export function HeroStage() {
             src={work.image}
             aspect={work.aspect}
             preload={SRCS}
-            active={inView}
+            active={inView && !covered}
             reduced={reduced}
             clearToken={clearToken}
             revealToken={revealToken}

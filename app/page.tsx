@@ -3,11 +3,13 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, 
 import { CommissionForm } from "@/components/commission-form";
 import { CommissionLink, Tiers } from "@/components/commission-link";
 import { HeroStage } from "@/components/hero-stage";
+import { PinnedHero } from "@/components/pinned-hero";
+import { ProcessStory } from "@/components/process-story";
 import { InstagramIcon } from "@/components/instagram-icon";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WorksGrid } from "@/components/works-grid";
-import { ABOUT, ARTIST, COLLECTORS, FAQ, OBJECTS, PRINTS, PROCESS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
+import { ABOUT, ARTIST, COLLECTORS, FAQ, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
 
 const ORIGINALS = WORKS.filter((w) => w.series !== "Wearable art").length;
 const WEARABLES = WORKS.filter((w) => w.series === "Wearable art").length;
@@ -69,16 +71,19 @@ export default function Home() {
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[45] opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
       <Nav />
       <Hero />
-      <Ticker />
-      <Works />
-      <SoulPortraits />
-      <Wearable />
-      <Prints />
-      <About />
-      <Collectors />
-      <Questions />
-      <Commission />
-      <Footer />
+      {/* Everything after the hero slides up over it on large screens (.after-hero in globals.css). */}
+      <div id="after-hero" className="after-hero relative z-10 bg-[#120d14]">
+        <Ticker />
+        <Works />
+        <SoulPortraits />
+        <Wearable />
+        <Prints />
+        <About />
+        <Collectors />
+        <Questions />
+        <Commission />
+        <Footer />
+      </div>
     </div>
   );
 }
@@ -86,6 +91,8 @@ export default function Home() {
 function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#120d14]/80 backdrop-blur-md">
+      {/* A thin line in her colours that fills as you read down the page (.scroll-progress in globals.css). */}
+      <div aria-hidden className={`scroll-progress absolute inset-x-0 -bottom-px h-[2px] ${SPECTRUM}`} />
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-3">
           <Logo priority />
@@ -112,12 +119,12 @@ function Nav() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
+    <PinnedHero className="hero-pin relative isolate overflow-hidden">
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_15%_10%,rgba(233,180,76,0.14),transparent_70%),radial-gradient(40%_50%_at_90%_90%,rgba(66,200,192,0.12),transparent_70%),radial-gradient(45%_45%_at_60%_40%,rgba(155,111,242,0.1),transparent_70%)]"
       />
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-16 lg:px-12 lg:pb-14 lg:pt-14">
+      <div className="hero-recede mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-16 lg:px-12 lg:pb-14 lg:pt-14">
         <div className="flex flex-col justify-center">
           <Reveal>
             <Kicker>Visionary painter · soul portraits · wearable art</Kicker>
@@ -168,7 +175,7 @@ function Hero() {
           <HeroStage />
         </Reveal>
       </div>
-    </section>
+    </PinnedHero>
   );
 }
 
@@ -218,39 +225,21 @@ function SoulPortraits() {
   return (
     <section id="portraits" className="scroll-mt-16 border-t border-white/[0.07] bg-[#160f1a] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-          <div>
-            <SectionHead
-              kicker="Soul portraits"
-              title={
-                <>
-                  Not your face.
-                  <br />
-                  <em className="text-[#e9b44c]">The weather inside it.</em>
-                </>
-              }
-            />
-            <Reveal delay={80}>
-              <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-white/65">
-                A soul portrait starts with a conversation, not a sitting. The animals that keep appearing in your life, the landscapes
-                where you feel most yourself, the chapter you are closing: they become the composition. The likeness is there, but it is
-                held by everything around it.
-              </p>
-            </Reveal>
-            <ol className="mt-10 grid gap-6 sm:grid-cols-2">
-              {PROCESS.map((p, i) => (
-                <Reveal key={p.step} delay={i * 80}>
-                  <li className="flex gap-4">
-                    <span className="font-display text-3xl leading-none text-[#e9b44c]">{p.step}</span>
-                    <div>
-                      <h3 className="font-display text-2xl leading-tight">{p.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-white/55">{p.body}</p>
-                    </div>
-                  </li>
-                </Reveal>
-              ))}
-            </ol>
-            <Reveal delay={200} className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <SectionHead
+          kicker="Soul portraits"
+          title={
+            <>
+              Not your face.
+              <br />
+              <em className="text-[#e9b44c]">The weather inside it.</em>
+            </>
+          }
+          aside="A soul portrait starts with a conversation, not a sitting. The animals that keep appearing in your life, the landscapes where you feel most yourself, the chapter you are closing: they become the composition."
+        />
+        <div className="mt-10 lg:mt-16">
+          <ProcessStory />
+        </div>
+        <Reveal delay={100} className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-0">
               <a
                 href={whatsappLink(SOUL_PORTRAIT_ASK)}
                 target="_blank"
@@ -264,26 +253,7 @@ function SoulPortraits() {
               <p className="max-w-xs text-sm leading-relaxed text-white/50">
                 On WhatsApp. I reply with ten questions about your story, and paint your portrait from your answers.
               </p>
-            </Reveal>
-          </div>
-          <Reveal delay={120} from="right" className="relative">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
-              <Image
-                src="/art/gentle-earthling.jpg"
-                alt="Gentle Earthling — a soul portrait in leaves and butterflies"
-                fill
-                sizes="(min-width: 1024px) 45vw, 92vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-4 hidden w-[42%] overflow-hidden rounded-xl border-4 border-[#160f1a] shadow-2xl sm:block lg:-left-10">
-              <div className="relative aspect-[3/4]">
-                <Image src="/art/detail-face.jpg" alt="Detail of the face in Gentle Earthling" fill sizes="20vw" className="object-cover" />
-              </div>
-            </div>
-            <p className="mt-10 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40 sm:pl-[46%]">Gentle Earthling</p>
-          </Reveal>
-        </div>
+        </Reveal>
         <Reveal delay={100} className="mt-16">
           <Tiers />
         </Reveal>

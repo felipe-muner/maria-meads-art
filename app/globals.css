@@ -55,3 +55,49 @@ body {
   .marquee-track { animation: none; }
   .soul-rise { animation: none; }
 }
+
+/* ── Scroll effects ──────────────────────────────────────────────────────────
+   The hero pins on large screens and the page slides up over it. A hero taller
+   than the window first scrolls fully into view (--hero-h is set by PinnedHero). */
+@media (min-width: 1024px) {
+  .hero-pin {
+    position: sticky;
+    top: min(4rem, calc(100svh - var(--hero-h, 0px)));
+    z-index: 0;
+  }
+  .after-hero {
+    border-radius: 2rem 2rem 0 0;
+    box-shadow: 0 -28px 60px -16px rgba(0, 0, 0, 0.7);
+    overflow: clip;
+  }
+}
+
+@keyframes hero-recede {
+  to { transform: scale(0.94); opacity: 0.3; }
+}
+@keyframes scroll-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Browsers without scroll-driven animations simply scroll; nothing breaks. */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: scroll-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @media (min-width: 1024px) {
+    .hero-recede {
+      transform-origin: 50% 0;
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-recede, .scroll-progress { animation: none; }
+}
