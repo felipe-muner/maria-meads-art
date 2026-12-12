@@ -7,6 +7,8 @@ Built with Next.js and exported as plain files, so any web host can serve it.
 - `public/art/` holds the pictures (JPG, about 1280 px wide)
 - `app/page.tsx` is the page, `components/` its parts
 - The canvas at the top that visitors paint is `components/paint-scene.tsx`
+- Maria's logo is `public/brand/logo-original.jpg`. The site uses `public/brand/logo-light.png`, a light
+  version for the dark page, and `app/icon.png` / `app/apple-icon.png` for browser tabs and phone home screens
 
 ## Put it online
 

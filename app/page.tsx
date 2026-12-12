@@ -55,10 +55,9 @@ function SectionHead({ kicker, title, aside }: { kicker: string; title: React.Re
   );
 }
 
-function Daub() {
-  return (
-    <span aria-hidden className={`block size-7 rounded-[48%_52%_45%_55%/55%_45%_55%_45%] ${SPECTRUM} shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.35)]`} />
-  );
+/** Maria's logo, redrawn light on the dark page (the original is public/brand/logo-original.jpg). */
+function Logo({ className = "size-10", priority = false }: { className?: string; priority?: boolean }) {
+  return <Image src="/brand/logo-light.png" alt="" width={512} height={512} priority={priority} className={`shrink-0 ${className}`} />;
 }
 
 export default function Home() {
@@ -89,7 +88,7 @@ function Nav() {
     <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#120d14]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <a href="#top" className="flex items-center gap-3">
-          <Daub />
+          <Logo priority />
           <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 lg:inline">Visionary art</span>
         </a>
@@ -592,7 +591,7 @@ function Footer() {
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-12">
         <div>
           <p className="flex items-center gap-3">
-            <Daub />
+            <Logo className="size-14" />
             <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">{ARTIST.tagline}.</p>
