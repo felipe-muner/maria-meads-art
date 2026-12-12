@@ -125,7 +125,7 @@ function Hero() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_15%_10%,rgba(233,180,76,0.14),transparent_70%),radial-gradient(40%_50%_at_90%_90%,rgba(66,200,192,0.12),transparent_70%),radial-gradient(45%_45%_at_60%_40%,rgba(155,111,242,0.1),transparent_70%)]"
       />
       <div className="hero-recede mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-16 lg:px-12 lg:pb-14 lg:pt-14">
-        <div className="flex flex-col justify-center">
+        <div className="flex min-w-0 flex-col justify-center">
           <Reveal>
             <Kicker>Visionary painter · soul portraits · wearable art</Kicker>
           </Reveal>
@@ -171,7 +171,8 @@ function Hero() {
             </dl>
           </Reveal>
         </div>
-        <Reveal delay={120} from="right" className="flex flex-col">
+        {/* min-w-0: lets the canvas shrink when the screen gets narrower (rotating a phone, resizing a window). */}
+        <Reveal delay={120} from="right" className="flex min-w-0 flex-col">
           <HeroStage />
         </Reveal>
       </div>
