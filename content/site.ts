@@ -372,6 +372,13 @@ export const FAQ = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** The message visitors send you when they tap "Ask about a soul portrait". */
+/** The first screen, in Maria's words. The second line of the title shows in her colours. */
+export const HERO = {
+  title: ["Born to create.", "Made to be free."],
+  intro:
+    "I’m Maria, a visionary artist and creative spirit who chose freedom and a life devoted to what sets my soul on fire. Inspired by nature, human connection and the magic of the unseen, I create meaningful paintings and personalised Soul Portraits to share beauty with the world and remind us of the magic that exists within and around us.",
+};
+
 export const SOUL_PORTRAIT_ASK = "Hi Maria! I'd love a soul portrait. How does it work?";
 
 /** A word or colour visitors can tap to add to an answer. */

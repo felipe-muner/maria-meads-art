@@ -9,7 +9,7 @@ import { InstagramIcon } from "@/components/instagram-icon";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WorksGrid } from "@/components/works-grid";
-import { ABOUT, ARTIST, COLLECTORS, FAQ, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
+import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
 
 const ORIGINALS = WORKS.filter((w) => w.series !== "Wearable art").length;
 const WEARABLES = WORKS.filter((w) => w.series === "Wearable art").length;
@@ -130,16 +130,16 @@ function Hero() {
             <Kicker>Visionary painter · soul portraits · wearable art</Kicker>
           </Reveal>
           <Reveal delay={80}>
-            <h1 className="font-display mt-6 text-[3.4rem] leading-[0.96] sm:text-[4.6rem] lg:text-[clamp(4rem,5.4vw,6.2rem)]">
-              Colour for the
-              <br />
-              <span className="bg-[linear-gradient(90deg,#e9b44c,#ef6f8b_45%,#9b6ff2_75%,#42c8c0)] bg-clip-text text-transparent">beautiful chaos.</span>
+            <h1 className="font-display mt-6 text-[3.4rem] leading-[0.96] sm:text-[4.6rem] lg:text-[clamp(3.6rem,4.9vw,5.6rem)]">
+              <span className="block text-balance">{HERO.title[0]}</span>
+              <span className="block text-balance">
+                <span className="bg-[linear-gradient(90deg,#e9b44c,#ef6f8b_45%,#9b6ff2_75%,#42c8c0)] bg-clip-text text-transparent">{HERO.title[1]}</span>
+              </span>
             </h1>
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-7 max-w-[32rem] text-[17px] leading-relaxed text-white/65 sm:text-lg">
-              {ARTIST.tagline}. Paintings layered glaze by glaze, portraits of the soul rather than the face, and denim you can dance in.
-              The canvas is yours: move across it and paint.
+              {HERO.intro}
             </p>
           </Reveal>
           <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
