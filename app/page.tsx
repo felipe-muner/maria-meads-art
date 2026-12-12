@@ -55,15 +55,9 @@ function SectionHead({ kicker, title, aside }: { kicker: string; title: React.Re
   );
 }
 
-type LogoVersion = "original" | "light";
-
-/**
- * Maria's logo. "original": exactly as she made it, as a round badge (public/brand/logo.png).
- * "light": redrawn cream and gold for the dark page (public/brand/logo-light.png).
- */
-function Logo({ className = "size-10", priority = false, version = "original" }: { className?: string; priority?: boolean; version?: LogoVersion }) {
-  const src = version === "light" ? "/brand/logo-light.png" : "/brand/logo.png";
-  return <Image src={src} alt="" width={512} height={512} priority={priority} className={`shrink-0 ${className}`} />;
+/** Maria's logo exactly as she made it, as a round badge (public/brand/logo.png, from logo-original.jpg). */
+function Logo({ className = "size-10", priority = false }: { className?: string; priority?: boolean }) {
+  return <Image src="/brand/logo.png" alt="" width={512} height={512} priority={priority} className={`shrink-0 ${className}`} />;
 }
 
 export default function Home() {
@@ -73,11 +67,7 @@ export default function Home() {
       className="relative min-h-dvh overflow-x-clip bg-[#120d14] font-sans text-[#f3ead9] antialiased selection:bg-[#e9b44c] selection:text-[#120d14]"
     >
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[45] opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
-      {/* TEMPORARY: two headers so Maria can choose her logo. Keep the one she picks and delete the other. */}
-      <div className="sticky top-0 z-50">
-        <Nav version="original" option="A · her original" />
-        <Nav version="light" option="B · light version" />
-      </div>
+      <Nav />
       <Hero />
       <Ticker />
       <Works />
@@ -93,21 +83,14 @@ export default function Home() {
   );
 }
 
-function Nav({ version = "original", option }: { version?: LogoVersion; option?: string }) {
+function Nav() {
   return (
-    <header className="border-b border-white/[0.07] bg-[#120d14]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
-        <a href="#top" className="flex min-w-0 items-center gap-3">
-          <Logo priority version={version} />
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#120d14]/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <a href="#top" className="flex items-center gap-3">
+          <Logo priority />
           <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
-          {option ? (
-            <span className="shrink-0 rounded-full bg-[#e9b44c]/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#f0c76d]">
-              {option.split(" · ")[0]}
-              <span className="hidden sm:inline"> · {option.split(" · ")[1]}</span>
-            </span>
-          ) : (
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 lg:inline">Visionary art</span>
-          )}
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 lg:inline">Visionary art</span>
         </a>
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map((item) => (
