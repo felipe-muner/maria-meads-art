@@ -395,7 +395,7 @@ function About() {
                 <InstagramIcon className="size-4" /> {ARTIST.handle}
               </a>
               <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/45">
-                <Palette className="size-4 text-[#e9b44c]" /> Acrylic · ink · denim
+                <Palette className="size-4 text-[#e9b44c]" /> Art · soul · connection
               </span>
             </Reveal>
           </div>

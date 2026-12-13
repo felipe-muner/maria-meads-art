@@ -289,24 +289,22 @@ export const WORKS: readonly Work[] = [
     statement: "A golden serpent coils through blossoms and flame, with a hummingbird, an open eye and a ribcage among the flowers.",
     photos: [{ src: "/art/visionary/golden-serpent-paper.jpg", alt: "Golden Serpent photographed on white" }],
   },
-  // Working title: change it to the real name.
   {
-    slug: "forest-moon",
-    title: "Forest Moon",
+    slug: "light-bearers",
+    title: "Light Bearers",
     series: "Visionary",
     medium: "Painting",
     aspect: 0.75,
-    image: "/art/visionary/moon-forest.jpg",
+    image: "/art/visionary/light-bearers.jpg",
     statement: "Women in white hold up glowing lights by a forest river, under a full moon that pours down like a waterfall.",
   },
-  // Working title: change it to the real name.
   {
-    slug: "holding-the-earth",
-    title: "Holding the Earth",
+    slug: "emergence",
+    title: "Emergence",
     series: "Visionary",
     medium: "Painting",
     aspect: 0.8,
-    image: "/art/visionary/holding-the-earth.jpg",
+    image: "/art/visionary/emergence.jpg",
     statement: "Two mirrored figures cradle the Earth in their hands, beneath an open eye and wings of light.",
   },
   {
@@ -573,7 +571,7 @@ export const STUDIO_GALLERY = [
 export const COLLECTORS = [
   { image: "/art/collector-peacock.jpg", caption: "Lotus Rising" },
   { image: "/art/collector-elephant.jpg", caption: "Free Spirit, on its wall" },
-  { image: "/art/collector-night.jpg", caption: "A round canvas and its owner" },
+  { image: "/art/soul/treehouse-held.jpg", caption: "A round canvas and its owner" },
 ] as const;
 
 export const FAQ = [
