@@ -109,9 +109,8 @@ export function SoulQuestionnaire({ kind }: { kind: SoulPortraitKind }) {
   const total = questions.length;
   const [name, setName] = useState("");
   const [recipient, setRecipient] = useState("");
+  /** The name from a personal link (?for=Anna). Only this greets them: with no name in the link, the page just says hello. */
   const [invited, setInvited] = useState("");
-  /** Who the intro greets: the name from the link, or from a visit before. Fixed while they type. */
-  const [greeting, setGreeting] = useState("");
   const [answers, setAnswers] = useState<Answer[]>(() => emptyAnswers(total));
   const [stage, setStage] = useState<Stage>({ kind: "intro" });
   const [loaded, setLoaded] = useState(false);
@@ -122,7 +121,6 @@ export function SoulQuestionnaire({ kind }: { kind: SoulPortraitKind }) {
     const fromLink = (new URLSearchParams(window.location.search).get("for") ?? "").trim().slice(0, 40);
     const saved = readSaved(kind, total);
     setInvited(fromLink);
-    setGreeting(fromLink || shortName(kind, saved?.name ?? ""));
     if (saved) {
       setName(saved.name || fromLink);
       setRecipient(saved.recipient ?? "");
@@ -161,7 +159,6 @@ export function SoulQuestionnaire({ kind }: { kind: SoulPortraitKind }) {
     setAnswers(emptyAnswers(total));
     setName(invited);
     setRecipient("");
-    setGreeting(invited);
     setCopied(false);
     setStage({ kind: "intro" });
   };
@@ -205,7 +202,7 @@ export function SoulQuestionnaire({ kind }: { kind: SoulPortraitKind }) {
           <Intro
             key="intro"
             kind={kind}
-            greeting={greeting}
+            greeting={invited}
             name={name}
             onName={setName}
             recipient={recipient}
