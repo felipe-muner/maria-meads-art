@@ -29,12 +29,22 @@ the visitor's message already typed. If `ARTIST.whatsapp` is empty it opens an e
 
 ## Soul portrait questions
 
-The page `/your-soul-portrait` is hidden: nothing on the site links to it, search engines are asked
-not to list it, and it is not in the sitemap. Maria sends the link on WhatsApp to people who ask
-about a soul portrait (the "Ask about a soul portrait" buttons open that WhatsApp question).
+There are three question pages, one per kind of soul portrait, each with its own ten questions:
 
-- Add `?for=` and a first name to greet them: `mariameadsart.com/your-soul-portrait?for=Anna`
-- The questions, and the words and colours people can tap, are `SOUL_QUESTIONS` in `content/site.ts`
+| Page | For |
+| --- | --- |
+| `/your-soul-portrait` | a portrait of yourself |
+| `/your-soul-portrait/gift` | a gift for someone you love (also asks who it is for) |
+| `/your-soul-portrait/couple` | a couple, answering together or each on their own phone |
+
+They are hidden: nothing on the site links to them, search engines are asked not to list them, and
+they are not in the sitemap. Maria sends the right link on WhatsApp to people who ask about a soul
+portrait (the "Ask about a soul portrait" buttons open that WhatsApp question). Each page links to
+the other two at the bottom of its first screen, in case she sent the wrong one.
+
+- Add `?for=` and a name to greet them: `mariameadsart.com/your-soul-portrait/gift?for=Anna`
+- Each page's words, questions, painting and WhatsApp opening line are in `SOUL_PORTRAITS` in
+  `content/site.ts`; the question lists are `SOUL_QUESTIONS`, `GIFT_QUESTIONS` and `COUPLE_QUESTIONS`
 - Answers are saved in the visitor's own browser as they go, and nowhere else
 - At the end, WhatsApp opens with all the answers in one message to Maria; they press send
 

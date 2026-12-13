@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check, Clock, Copy, Lock, MessageCircle, PenLine, Sparkles } from "lucide-react";
-import { ARTIST, SOUL_QUESTIONS, type Choice } from "@/content/site";
+import { ARTIST, SOUL_PORTRAIT_KINDS, SOUL_PORTRAITS, type Choice, type SoulPortraitForm, type SoulPortraitKind, type SoulQuestion } from "@/content/site";
 import { whatsappLink } from "./whatsapp";
 
 interface Answer {
@@ -13,6 +13,8 @@ interface Answer {
 
 interface Saved {
   name: string;
+  /** For a gift: who the portrait is for. */
+  recipient?: string;
   answers: Answer[];
 }
 
@@ -22,9 +24,8 @@ type Stage =
   | { kind: "review" }
   | { kind: "sent" };
 
-/** Answers are kept on the visitor's own device only, so nothing is lost if they close the page. */
-const STORAGE_KEY = "maria-meads-soul-portrait-v1";
-const TOTAL = SOUL_QUESTIONS.length;
+/** Answers are kept on the visitor's own device only, so nothing is lost if they close the page. One store per page. */
+const storageKey = (kind: SoulPortraitKind) => (kind === "self" ? "maria-meads-soul-portrait-v1" : `maria-meads-soul-portrait-${kind}-v1`);
 
 /** One colour per question: the painting behind the questions fills in as they are answered. */
 const COLOURS = ["#e9b44c", "#f08a3c", "#ef6f8b", "#e86a9a", "#c2459a", "#9b6ff2", "#6a73ea", "#2f86c9", "#42c8c0", "#2fa36b"];
@@ -50,7 +51,9 @@ const GHOST_BUTTON =
 
 const colourOf = (i: number) => COLOURS[i % COLOURS.length];
 const pad = (n: number) => String(n).padStart(2, "0");
-const emptyAnswers = (): Answer[] => SOUL_QUESTIONS.map(() => ({ text: "", picks: [] }));
+const emptyAnswers = (count: number): Answer[] => Array.from({ length: count }, () => ({ text: "", picks: [] }));
+/** How the page addresses them: the first name, or both names for a couple ("Anna & Tom"). */
+const shortName = (kind: SoulPortraitKind, name: string) => (kind === "couple" ? name.trim() : (name.trim().split(/\s+/)[0] ?? ""));
 const isAnswered = (a: Answer) => a.text.trim() !== "" || a.picks.length > 0;
 
 const isAnswer = (v: unknown): v is Answer =>
@@ -63,37 +66,53 @@ const isAnswer = (v: unknown): v is Answer =>
   v.picks.every((p: unknown) => typeof p === "string");
 
 const isSaved = (v: unknown): v is Saved =>
-  typeof v === "object" && v !== null && "name" in v && typeof v.name === "string" && "answers" in v && Array.isArray(v.answers) && v.answers.every(isAnswer);
+  typeof v === "object" &&
+  v !== null &&
+  "name" in v &&
+  typeof v.name === "string" &&
+  (!("recipient" in v) || typeof v.recipient === "string") &&
+  "answers" in v &&
+  Array.isArray(v.answers) &&
+  v.answers.every(isAnswer);
 
-function readSaved(): Saved | null {
+function readSaved(kind: SoulPortraitKind, count: number): Saved | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey(kind));
     if (!raw) return null;
     const data: unknown = JSON.parse(raw);
     if (!isSaved(data)) return null;
     // Questions may have been added or removed since: line the answers up with today's list.
-    return { name: data.name, answers: SOUL_QUESTIONS.map((_, i) => data.answers[i] ?? { text: "", picks: [] }) };
+    return {
+      name: data.name,
+      recipient: data.recipient ?? "",
+      answers: Array.from({ length: count }, (_, i) => data.answers[i] ?? { text: "", picks: [] }),
+    };
   } catch {
     return null;
   }
 }
 
 /** The WhatsApp message Maria receives. *Stars* make WhatsApp show a line in bold. */
-function compose(name: string, answers: Answer[]): string {
-  const parts = SOUL_QUESTIONS.map((q, i) => {
+function compose(form: SoulPortraitForm, name: string, recipient: string, answers: Answer[]): string {
+  const parts = form.questions.map((q, i) => {
     const a = answers[i];
     const body = [a.picks.join(", "), a.text.trim()].filter(Boolean).join("\n") || "—";
     return `*${i + 1}. ${q.short}*\n${body}`;
   });
-  return [`Hi Maria, it's ${name.trim()}! Here are my answers for my soul portrait ✨`, ...parts].join("\n\n");
+  return [form.opening(name.trim(), recipient.trim()), ...parts].join("\n\n");
 }
 
-export function SoulQuestionnaire() {
+/** The soul portrait questions: for yourself, as a gift, or for a couple. */
+export function SoulQuestionnaire({ kind }: { kind: SoulPortraitKind }) {
+  const form = SOUL_PORTRAITS[kind];
+  const questions = form.questions;
+  const total = questions.length;
   const [name, setName] = useState("");
+  const [recipient, setRecipient] = useState("");
   const [invited, setInvited] = useState("");
   /** Who the intro greets: the name from the link, or from a visit before. Fixed while they type. */
   const [greeting, setGreeting] = useState("");
-  const [answers, setAnswers] = useState<Answer[]>(emptyAnswers);
+  const [answers, setAnswers] = useState<Answer[]>(() => emptyAnswers(total));
   const [stage, setStage] = useState<Stage>({ kind: "intro" });
   const [loaded, setLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -101,34 +120,35 @@ export function SoulQuestionnaire() {
   // Bring back saved answers, and the name from a personal link (?for=Anna).
   useEffect(() => {
     const fromLink = (new URLSearchParams(window.location.search).get("for") ?? "").trim().slice(0, 40);
-    const saved = readSaved();
+    const saved = readSaved(kind, total);
     setInvited(fromLink);
-    setGreeting(fromLink || (saved?.name.trim().split(/\s+/)[0] ?? ""));
+    setGreeting(fromLink || shortName(kind, saved?.name ?? ""));
     if (saved) {
       setName(saved.name || fromLink);
+      setRecipient(saved.recipient ?? "");
       setAnswers(saved.answers);
     } else {
       setName(fromLink);
     }
     setLoaded(true);
-  }, []);
+  }, [kind, total]);
 
   useEffect(() => {
     if (!loaded) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, answers } satisfies Saved));
+      window.localStorage.setItem(storageKey(kind), JSON.stringify({ name, recipient, answers } satisfies Saved));
     } catch {
       // Private browsing can refuse storage: the page still works, it just won't remember.
     }
-  }, [loaded, name, answers]);
+  }, [loaded, kind, name, recipient, answers]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [stage]);
 
   const answeredCount = answers.filter(isAnswered).length;
-  const message = useMemo(() => compose(name, answers), [name, answers]);
-  const firstName = name.trim().split(/\s+/)[0] ?? "";
+  const message = useMemo(() => compose(form, name, recipient, answers), [form, name, recipient, answers]);
+  const firstName = shortName(kind, name);
 
   const go = (index: number, fromReview = false) => setStage({ kind: "question", index, fromReview });
   const firstOpen = () => {
@@ -138,8 +158,9 @@ export function SoulQuestionnaire() {
   const update = (index: number, next: Partial<Answer>) =>
     setAnswers((all) => all.map((a, i) => (i === index ? { ...a, ...next } : a)));
   const startAgain = () => {
-    setAnswers(emptyAnswers());
+    setAnswers(emptyAnswers(total));
     setName(invited);
+    setRecipient("");
     setGreeting(invited);
     setCopied(false);
     setStage({ kind: "intro" });
@@ -164,14 +185,14 @@ export function SoulQuestionnaire() {
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
           <a href="/" className="flex items-center gap-3">
             <Image src="/brand/logo.png" alt="" width={512} height={512} priority className="size-10 shrink-0" />
-            <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
+            <span className="font-display whitespace-nowrap text-xl leading-none tracking-wide">{ARTIST.name}</span>
           </a>
           {stage.kind === "question" ? (
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/55">
-              {pad(stage.index + 1)} / {pad(TOTAL)}
+              {pad(stage.index + 1)} / {pad(total)}
             </span>
           ) : (
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#e9b44c]">Soul portrait</span>
+            <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#e9b44c] sm:inline">{form.label}</span>
           )}
         </div>
         {stage.kind !== "intro" && stage.kind !== "sent" && (
@@ -183,9 +204,12 @@ export function SoulQuestionnaire() {
         {stage.kind === "intro" && (
           <Intro
             key="intro"
+            kind={kind}
             greeting={greeting}
             name={name}
             onName={setName}
+            recipient={recipient}
+            onRecipient={setRecipient}
             answeredCount={answeredCount}
             onBegin={() => go(answeredCount > 0 ? firstOpen() : 0)}
             onStartAgain={startAgain}
@@ -195,13 +219,15 @@ export function SoulQuestionnaire() {
         {stage.kind === "question" && (
           <Question
             key={stage.index}
+            question={questions[stage.index]}
             index={stage.index}
+            total={total}
             answer={answers[stage.index]}
             fromReview={stage.fromReview}
             onChange={(next) => update(stage.index, next)}
             onBack={() => (stage.index === 0 ? setStage({ kind: "intro" }) : go(stage.index - 1, stage.fromReview))}
             onNext={() =>
-              stage.fromReview || stage.index === TOTAL - 1 ? setStage({ kind: "review" }) : go(stage.index + 1)
+              stage.fromReview || stage.index === total - 1 ? setStage({ kind: "review" }) : go(stage.index + 1)
             }
           />
         )}
@@ -209,7 +235,8 @@ export function SoulQuestionnaire() {
         {stage.kind === "review" && (
           <Review
             key="review"
-            firstName={firstName}
+            heading={form.story(firstName, recipient.trim())}
+            questions={questions}
             answers={answers}
             link={whatsappLink(message)}
             onEdit={(i) => go(i, true)}
@@ -282,40 +309,53 @@ function Progress({ answers, active, onJump }: { answers: Answer[]; active: numb
   );
 }
 
+const FIELD =
+  "min-h-14 w-full rounded-xl border border-white/12 bg-[#0d0a10]/80 px-4 text-[16px] text-[#f3ead9] transition-colors placeholder:text-white/30 hover:border-white/25 focus:border-[#e9b44c] focus:outline-none";
+
 function Intro({
+  kind,
   greeting,
   name,
   onName,
+  recipient,
+  onRecipient,
   answeredCount,
   onBegin,
   onStartAgain,
 }: {
+  kind: SoulPortraitKind;
   greeting: string;
   name: string;
   onName: (name: string) => void;
+  recipient: string;
+  onRecipient: (recipient: string) => void;
   answeredCount: number;
   onBegin: () => void;
   onStartAgain: () => void;
 }) {
+  const form = SOUL_PORTRAITS[kind];
+  const total = form.questions.length;
   const resuming = answeredCount > 0;
+  const others = SOUL_PORTRAIT_KINDS.filter((k) => k !== kind);
   return (
     <section className="soul-rise grid gap-10 py-10 sm:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
       <div>
         <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-[#e9b44c]">
           <span className="h-px w-8 bg-[#e9b44c]" />
-          {greeting ? `For ${greeting}` : "Your soul portrait"}
+          {greeting ? `For ${greeting}` : form.label}
         </p>
         <h1 className="font-display mt-6 text-[2.9rem] leading-[0.98] sm:text-6xl lg:text-[4.4rem]">
           {resuming ? `Welcome back${greeting ? `, ${greeting}` : ""},` : greeting ? `Hello ${greeting},` : "Hello,"}
           <br />
           <span className="bg-[linear-gradient(90deg,#e9b44c,#ef6f8b_45%,#9b6ff2_75%,#42c8c0)] bg-clip-text text-transparent">
-            {resuming ? "your story is waiting." : "let's begin your portrait."}
+            {resuming ? form.welcomeBack : form.invite}
           </span>
         </h1>
-        <p className="mt-7 max-w-[34rem] text-[17px] leading-relaxed text-white/65">
-          Ten questions about the places, symbols and colours that hold you. There are no right answers: write the way you would talk to
-          a friend, a few words or a few lines. I paint your portrait from what you tell me.
-        </p>
+        <div className="mt-7 grid max-w-[34rem] gap-4 text-[17px] leading-relaxed text-white/65">
+          {form.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
         <ul className="mt-8 grid gap-3 text-[15px] text-white/70">
           <li className="flex items-center gap-3">
             <Clock className="size-4 shrink-0 text-[#e9b44c]" /> About 15 minutes, in your own time
@@ -336,19 +376,31 @@ function Intro({
           }}
         >
           <label className="grid gap-2">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/50">Your name</span>
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/50">{form.nameLabel}</span>
             <input
               value={name}
               onChange={(e) => onName(e.target.value)}
               required
-              autoComplete="name"
-              placeholder="So I know whose story this is"
-              className="min-h-14 w-full rounded-xl border border-white/12 bg-[#0d0a10]/80 px-4 text-[16px] text-[#f3ead9] transition-colors placeholder:text-white/30 hover:border-white/25 focus:border-[#e9b44c] focus:outline-none"
+              autoComplete={kind === "couple" ? "off" : "name"}
+              placeholder={form.namePlaceholder}
+              className={FIELD}
             />
           </label>
+          {form.recipient && (
+            <label className="grid gap-2">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/50">{form.recipient.label}</span>
+              <input
+                value={recipient}
+                onChange={(e) => onRecipient(e.target.value)}
+                autoComplete="off"
+                placeholder={form.recipient.placeholder}
+                className={FIELD}
+              />
+            </label>
+          )}
           <div className="flex flex-wrap items-center gap-3">
             <button type="submit" disabled={!name.trim()} className={`group ${GOLD_BUTTON}`}>
-              {resuming ? `Continue · ${answeredCount} of ${TOTAL} answered` : "Begin"}
+              {resuming ? `Continue · ${answeredCount} of ${total} answered` : "Begin"}
               <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
             </button>
             {resuming && (
@@ -358,37 +410,53 @@ function Intro({
             )}
           </div>
         </form>
+
+        <p className="mt-10 max-w-md border-t border-white/10 pt-5 text-sm leading-relaxed text-white/45">
+          Looking for a different portrait?{" "}
+          {others.map((k, i) => (
+            <span key={k}>
+              {i > 0 && " or "}
+              <a href={SOUL_PORTRAITS[k].path} className="text-white/70 underline underline-offset-4 hover:text-[#e9b44c]">
+                {SOUL_PORTRAITS[k].label.toLowerCase()}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
       </div>
 
-      <figure className="relative mx-auto w-full max-w-sm lg:max-w-none">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-          <Image src="/art/gentle-earthling.jpg" alt="Gentle Earthling, a soul portrait" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" priority />
+      <figure className={`relative mx-auto w-full lg:max-w-none ${form.image.width > form.image.height ? "max-w-xl" : "max-w-sm"}`}>
+        <div className="relative overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]" style={{ aspectRatio: `${form.image.width} / ${form.image.height}` }}>
+          <Image src={form.image.src} alt={form.image.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" priority />
         </div>
-        <figcaption className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">Gentle Earthling · a soul portrait</figcaption>
+        <figcaption className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">{form.image.caption}</figcaption>
       </figure>
     </section>
   );
 }
 
 function Question({
+  question: q,
   index,
+  total,
   answer,
   fromReview,
   onChange,
   onBack,
   onNext,
 }: {
+  question: SoulQuestion;
   index: number;
+  total: number;
   answer: Answer;
   fromReview: boolean;
   onChange: (next: Partial<Answer>) => void;
   onBack: () => void;
   onNext: () => void;
 }) {
-  const q = SOUL_QUESTIONS[index];
   const field = useRef<HTMLTextAreaElement>(null);
   const done = isAnswered(answer);
-  const last = index === TOTAL - 1;
+  const last = index === total - 1;
 
   // With a mouse and keyboard, put the cursor straight in the answer. On phones, leave the keyboard closed.
   useEffect(() => {
@@ -480,13 +548,15 @@ function Choices({ choices, picked, onToggle }: { choices: readonly Choice[]; pi
 }
 
 function Review({
-  firstName,
+  heading,
+  questions,
   answers,
   link,
   onEdit,
   onSent,
 }: {
-  firstName: string;
+  heading: string;
+  questions: readonly SoulQuestion[];
   answers: Answer[];
   link: string;
   onEdit: (i: number) => void;
@@ -499,16 +569,14 @@ function Review({
         <span className="h-px w-8 bg-[#e9b44c]" />
         Read it through
       </p>
-      <h2 className="font-display mt-5 text-[2.6rem] leading-[1] sm:text-6xl">
-        Your story{firstName ? `, ${firstName}` : ""}.
-      </h2>
+      <h2 className="font-display mt-5 text-[2.6rem] leading-[1] sm:text-6xl">{heading}</h2>
       <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/65">
         Change anything you like. When it feels right, send it to me: WhatsApp opens with your answers already written, and you just press
         send.
       </p>
 
       <ol className="mt-10 grid gap-3">
-        {SOUL_QUESTIONS.map((q, i) => {
+        {questions.map((q, i) => {
           const a = answers[i];
           const done = isAnswered(a);
           return (

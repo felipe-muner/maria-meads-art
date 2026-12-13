@@ -396,48 +396,206 @@ export interface SoulQuestion {
   choices?: readonly Choice[];
 }
 
+/* Words and colours to tap, shared by the question sets. */
+const ELEMENTS: readonly Choice[] = ["Fire", "Water", "Earth", "Air", "Mountain", "Ocean", "Forest", "Moon", "Sun", "Stars", "Lotus", "Wolf", "Eagle", "Lion", "Snake", "Butterfly", "Elephant", "Peacock", "Owl"].map(
+  (label) => ({ label }),
+);
+const COLOURS: readonly Choice[] = [
+  { label: "Gold", colour: "#e2b04a" },
+  { label: "Amber", colour: "#f08a3c" },
+  { label: "Coral", colour: "#f0726b" },
+  { label: "Rose", colour: "#e86a9a" },
+  { label: "Magenta", colour: "#c2459a" },
+  { label: "Violet", colour: "#8f63e8" },
+  { label: "Indigo", colour: "#4250c0" },
+  { label: "Ocean blue", colour: "#2f86c9" },
+  { label: "Turquoise", colour: "#3cc3bd" },
+  { label: "Emerald", colour: "#2fa36b" },
+  { label: "Sage", colour: "#9bb38a" },
+  { label: "Earth", colour: "#9a6a44" },
+  { label: "Crimson", colour: "#b8323f" },
+  { label: "Pearl", colour: "#efe7da" },
+  { label: "Silver", colour: "#b9bcc4" },
+  { label: "Midnight", colour: "#1d2340" },
+];
+const QUALITIES: readonly Choice[] = ["Courage", "Trust", "Love", "Clarity", "Patience", "Joy", "Freedom", "Compassion", "Creativity", "Self-worth", "Balance", "Strength"].map(
+  (label) => ({ label }),
+);
+
+/** A soul portrait of yourself. */
 export const SOUL_QUESTIONS: readonly SoulQuestion[] = [
   { short: "Purpose", question: "What does “purpose” mean to you right now?" },
   { short: "Aligned & at peace", question: "When you feel most aligned or at peace, where are you and what are you doing?" },
   {
     short: "Symbols, animals & elements",
     question: "What symbols, animals, or elements (fire, water, mountain, etc.) make you feel strong or grounded?",
-    choices: ["Fire", "Water", "Earth", "Air", "Mountain", "Ocean", "Forest", "Moon", "Sun", "Stars", "Lotus", "Wolf", "Eagle", "Lion", "Snake", "Butterfly", "Elephant", "Peacock", "Owl"].map(
-      (label) => ({ label }),
-    ),
+    choices: ELEMENTS,
   },
   { short: "My true self", question: "Is there a time in your life when you felt completely connected to your true self? What did that feel like?" },
   { short: "When I lose direction", question: "What motivates or inspires you when you lose direction?" },
   { short: "Calm & inner peace", question: "What brings you a sense of calm and inner peace?" },
   { short: "My soul as a place", question: "If you could describe your soul as a place, what would it look like?" },
-  {
-    short: "Colours",
-    question: "Are there colors that make you feel empowered, safe, or inspired?",
-    choices: [
-      { label: "Gold", colour: "#e2b04a" },
-      { label: "Amber", colour: "#f08a3c" },
-      { label: "Coral", colour: "#f0726b" },
-      { label: "Rose", colour: "#e86a9a" },
-      { label: "Magenta", colour: "#c2459a" },
-      { label: "Violet", colour: "#8f63e8" },
-      { label: "Indigo", colour: "#4250c0" },
-      { label: "Ocean blue", colour: "#2f86c9" },
-      { label: "Turquoise", colour: "#3cc3bd" },
-      { label: "Emerald", colour: "#2fa36b" },
-      { label: "Sage", colour: "#9bb38a" },
-      { label: "Earth", colour: "#9a6a44" },
-      { label: "Crimson", colour: "#b8323f" },
-      { label: "Pearl", colour: "#efe7da" },
-      { label: "Silver", colour: "#b9bcc4" },
-      { label: "Midnight", colour: "#1d2340" },
-    ],
-  },
-  {
-    short: "Qualities to strengthen",
-    question: "What values or qualities do you most want to strengthen within yourself right now?",
-    choices: ["Courage", "Trust", "Love", "Clarity", "Patience", "Joy", "Freedom", "Compassion", "Creativity", "Self-worth", "Balance", "Strength"].map(
-      (label) => ({ label }),
-    ),
-  },
+  { short: "Colours", question: "Are there colors that make you feel empowered, safe, or inspired?", choices: COLOURS },
+  { short: "Qualities to strengthen", question: "What values or qualities do you most want to strengthen within yourself right now?", choices: QUALITIES },
   { short: "A message from my higher self", question: "If your higher self could send you a message through this painting, what would it say?" },
 ];
+
+/** A soul portrait as a gift for someone you love. */
+export const GIFT_QUESTIONS: readonly SoulQuestion[] = [
+  { short: "Purpose & meaning", question: "What do you believe gives this person a sense of purpose and meaning in life?" },
+  { short: "Most themselves", question: "When do you see them most aligned, at peace or truly themselves? Where are they and what are they doing?" },
+  {
+    short: "Symbols, animals & elements",
+    question: "What symbols, animals or natural elements (fire, water, mountains, etc.) remind you of them or represent their spirit?",
+    choices: ELEMENTS,
+  },
+  {
+    short: "A moment they shone",
+    question: "Can you recall a moment when you witnessed them radiating happiness, strength or authenticity? What made that moment special?",
+  },
+  { short: "What keeps them going", question: "What inspires or motivates them, particularly during challenging moments in their life?" },
+  { short: "Comfort & calm", question: "What brings them a sense of comfort, calm and inner peace?" },
+  { short: "Their soul as a place", question: "If you could describe their soul as a place, what would it look and feel like?" },
+  { short: "Colours", question: "Are there any colours that they feel drawn to, or that you feel capture their energy and essence?", choices: COLOURS },
+  {
+    short: "Qualities I admire",
+    question: "What qualities do you most admire in them, and what would you love to see them embrace or strengthen within themselves?",
+    choices: QUALITIES,
+  },
+  { short: "A message for them", question: "If you could weave a heartfelt message into this painting for them to carry throughout their life, what would it say?" },
+];
+
+/** A soul portrait of a couple. */
+export const COUPLE_QUESTIONS: readonly SoulQuestion[] = [
+  {
+    short: "Our place",
+    question:
+      "When you think about your relationship, is there a place that comes to mind? It could be somewhere special to you, or somewhere imagined. Tell me what it looks and feels like.",
+  },
+  {
+    short: "A memory of us",
+    question:
+      "What’s a memory of the two of you that you’d love to have woven into the painting? Tell me the little details you remember—what was around you, the time of day, what you were wearing, anything that stands out.",
+  },
+  {
+    short: "Nature for each of us",
+    question:
+      "If you could choose something from nature to represent each of you, what would you choose and why? It could be an animal, a flower, a tree, the sea, the sun… whatever feels like you.",
+  },
+  {
+    short: "Objects with meaning",
+    question:
+      "Are there any objects that hold meaning in your relationship? Something you’ve kept, given each other, collected, or always seem to have around you. I’d love to know the story behind them.",
+  },
+  {
+    short: "An ordinary moment of love",
+    question:
+      "What does an ordinary moment of love look like between you? Something small that I might notice if I spent a day with you—the way you sit together, a familiar touch, or something one of you always does for the other.",
+  },
+  {
+    short: "Colours, textures & light",
+    question:
+      "What colours do you associate with each other? And are there any colours, textures or kinds of light that feel like your relationship as a whole?",
+    choices: COLOURS,
+  },
+  {
+    short: "What we came through",
+    question:
+      "Is there something you’ve come through together that you’d like the painting to honour? If an image comes to mind when you think about it, tell me—even if you can’t explain why.",
+  },
+  {
+    short: "Only our closest know",
+    question:
+      "What’s something about the two of you that only your closest people would know? A silly side, an inside joke, a shared obsession, or a little world you disappear into together. Are there any images or details that belong to that?",
+  },
+  {
+    short: "Dreaming & building",
+    question: "What are you dreaming of or building together? If you could put a little glimpse of that future into the painting, what would you want to see?",
+  },
+  {
+    short: "That’s so us",
+    question:
+      "What would make you look at this painting and think, “That’s so us”? It might be a feeling, a symbol, or a tiny detail. And is there anything you’d rather I leave out?",
+  },
+];
+
+export const SOUL_PORTRAIT_KINDS = ["self", "gift", "couple"] as const;
+export type SoulPortraitKind = (typeof SOUL_PORTRAIT_KINDS)[number];
+
+/** The three question pages. Each is hidden: Maria sends its link on WhatsApp. */
+export interface SoulPortraitForm {
+  /** The page's address on the site. */
+  path: string;
+  /** Its name, in the header and in the links between the three pages. */
+  label: string;
+  /** Shows under the link preview when Maria sends it on WhatsApp. */
+  preview: string;
+  /** Under "Hello Anna," on the first screen, first visit and coming back. */
+  invite: string;
+  welcomeBack: string;
+  /** The opening words, one string per paragraph. */
+  intro: readonly string[];
+  nameLabel: string;
+  namePlaceholder: string;
+  /** Only for a gift: asks who the portrait is for. */
+  recipient?: { label: string; placeholder: string };
+  /** The first line of the WhatsApp message Maria receives. */
+  opening: (name: string, recipient: string) => string;
+  /** Heads the read-through: "Your story, Anna." The name is their first name, or both names for a couple. */
+  story: (name: string, recipient: string) => string;
+  image: { src: string; alt: string; caption: string; width: number; height: number };
+  questions: readonly SoulQuestion[];
+}
+
+export const SOUL_PORTRAITS: Record<SoulPortraitKind, SoulPortraitForm> = {
+  self: {
+    path: "/your-soul-portrait",
+    label: "Soul portrait",
+    preview: "Ten questions about the places, symbols and colours that hold you. Maria paints your soul portrait from your answers.",
+    invite: "let’s begin your portrait.",
+    welcomeBack: "your story is waiting.",
+    intro: [
+      "Ten questions about the places, symbols and colours that hold you. There are no right answers: write the way you would talk to a friend, a few words or a few lines. I paint your portrait from what you tell me.",
+    ],
+    nameLabel: "Your name",
+    namePlaceholder: "So I know whose story this is",
+    opening: (name) => `Hi Maria, it's ${name}! Here are my answers for my soul portrait ✨`,
+    story: (name) => `Your story${name ? `, ${name}` : ""}.`,
+    image: { src: "/art/gentle-earthling.jpg", alt: "Gentle Earthling, a soul portrait", caption: "Gentle Earthling · a soul portrait", width: 1184, height: 1600 },
+    questions: SOUL_QUESTIONS,
+  },
+  gift: {
+    path: "/your-soul-portrait/gift",
+    label: "A soul portrait gift",
+    preview: "Ten questions about someone you love. Maria paints their soul portrait from your answers.",
+    invite: "let’s paint someone you love.",
+    welcomeBack: "their story is waiting.",
+    intro: [
+      "Ten questions about the person you love: the places, symbols and colours that hold them. There are no right answers: write the way you would talk about them to a friend. I paint their portrait from what you tell me.",
+    ],
+    nameLabel: "Your name",
+    namePlaceholder: "So I know who the gift is from",
+    recipient: { label: "Who is it for?", placeholder: "Their name" },
+    opening: (name, recipient) => `Hi Maria, it's ${name}! Here are my answers for a soul portrait gift${recipient ? ` for ${recipient}` : ""} 🎁`,
+    story: (_name, recipient) => (recipient ? `${recipient}’s story.` : "Their story."),
+    image: { src: "/art/peacock.jpg", alt: "Lotus Rising, a round soul portrait", caption: "Lotus Rising · a soul portrait", width: 1208, height: 1600 },
+    questions: GIFT_QUESTIONS,
+  },
+  couple: {
+    path: "/your-soul-portrait/couple",
+    label: "Couples soul portrait",
+    preview: "Ten questions about the two of you. Maria paints your couples soul portrait from your answers.",
+    invite: "let’s paint the two of you.",
+    welcomeBack: "your story is waiting.",
+    intro: [
+      "Before I begin your painting, I’d love to get a feel for who you are together. These questions help me find the colours, imagery and little details that will make it yours.",
+      "You don’t need to come up with anything poetic. Sometimes the smallest, most ordinary detail gives me the most inspiration. You can answer together, or separately if you’d like me to hear both perspectives.",
+    ],
+    nameLabel: "Your names",
+    namePlaceholder: "Both names, or just yours if answering separately",
+    opening: (name) => `Hi Maria, it's ${name}! Here are our answers for our couples soul portrait 💞`,
+    story: (name) => `Your story${name ? `, ${name}` : ""}.`,
+    image: { src: "/art/new-horizons.jpg", alt: "New Horizons, two women face to face", caption: "New Horizons · a soul portrait", width: 1280, height: 969 },
+    questions: COUPLE_QUESTIONS,
+  },
+};
