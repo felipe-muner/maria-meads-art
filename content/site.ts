@@ -66,6 +66,8 @@ export interface Work {
 }
 
 export const WORKS: readonly Work[] = [
+  // The order here is the order on the site. The first 14 show straight away; the rest
+  // appear when a visitor taps "See more".
   {
     slug: "resonance",
     title: "Resonance",
@@ -101,6 +103,85 @@ export const WORKS: readonly Work[] = [
     etsy: "https://www.etsy.com/listing/4420905789",
   },
   {
+    slug: "elemental",
+    title: "Elemental",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.725,
+    image: "/art/elemental.jpg",
+    statement:
+      "Born in Bali, inspired by the raw building blocks of life: the first sparks of atoms, protons, and energy that form everything we know. Layer by layer, it became a meditation on the foundations of existence, where the elements meet spirit, and creation begins.",
+    etsy: "https://www.etsy.com/listing/4420900743",
+  },
+  {
+    slug: "emergence",
+    title: "Emergence",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.8,
+    image: "/art/visionary/emergence.jpg",
+    statement:
+      "The Seed of Life\nFrom the deepest dark, where silence sleeps, where ancient roots entwine beneath, a tiny seed begins to dream, of a distant light it’s never seen.\n\nHeld by the earth, by unseen hands, by endless webs beneath the land, a thousand lives in quiet communion, each one a part of something blooming.\n\nAnd so it reaches, breaks, and grows, through heavy earth, towards the unknown. Not knowing what the world may bring, Only the longing to become something.\n\nAnd aren’t we all these seeds of life? Born from darkness, seeking light. We bend, we break, we rise again, through seasons of both joy and pain.\n\nWe sprout, we grow, we intertwine, our roots entangled through space and time. We learn to flow, to trust, to bend, To bloom, to fall, to bloom again.\n\nAnd when our final petals fall, we give ourselves back to it all. Our bodies feed the roots below, our essence flows where new life grows.\n\nFor nothing here is truly lost, only transformed, whatever the cost. The earth receives what once was given, and life begins again, unwritten.\n\nSo from the darkness, towards the light, we dance our brief and beautiful lives. A thousand forms, one endless sea, of birth and death and eternity.\n\nAnd somewhere deep beneath it all, Another seed awaits the call. To break, to rise, to seek, to be, another breath of infinity. ♾️",
+  },
+  {
+    slug: "light-bearers",
+    title: "Light Bearers",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/light-bearers.jpg",
+    statement:
+      "Gentle reminder that we carry our own light.. that even in our darkest moments, something within us continues to shine.\n\nThis painting explores that energy, the light we give and receive, and the invisible threads connecting us to each other and the natural world.\n\nThe three women embody the feminine spirit in its wild, intuitive and free flowing nature. Each moving in her own way, yet connected to the same source.\n\nLight Bearers is a reminder to trust our inner light, to honor the feminine and move with the natural rhythms.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "golden-serpent",
+    title: "Golden Serpent",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/golden-serpent.jpg",
+    statement: "A golden serpent coils through blossoms and flame, with a hummingbird, an open eye and a ribcage among the flowers.",
+    photos: [{ src: "/art/visionary/golden-serpent-paper.jpg", alt: "Golden Serpent photographed on white" }],
+  },
+  {
+    slug: "prayer-for-a-new-earth",
+    title: "Prayer for a New Earth",
+    series: "Visionary",
+    medium: "Work on paper",
+    aspect: 0.729,
+    image: "/art/visionary/prayer-colour.jpg",
+    statement:
+      "For the star seeds, the shadow-walkers, the dreamers, and the ones quietly holding the vision while everything shifts. A portal for meditation, a fierce guardian for your altar, a silent daily vow to birth something kinder from the ashes of the old.",
+    etsy: "https://www.etsy.com/listing/4420912168",
+    photos: [
+      { src: "/art/visionary/prayer-framed.jpg", alt: "Prayer for a New Earth, framed in a room" },
+      { src: "/art/prayer.jpg", alt: "Prayer for a New Earth as black and white linework, before the colour" },
+    ],
+  },
+  {
+    slug: "sword-of-discernment",
+    title: "Sword of Discernment",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.73,
+    image: "/art/sword.jpg",
+    statement:
+      "Rising like a phoenix from the ashes, a warrior reclaims his power. Standing above the earth, he raises a flaming sword towards the sky: a declaration of courage and the freedom to choose his path.",
+    etsy: "https://www.etsy.com/listing/4588766048",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "heart-of-roses",
+    title: "Heart of Roses",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/heart-of-roses.jpg",
+    statement: "A woman crowned with red roses, serpents winding through her hair, holding a glowing heart.",
+    photos: [{ src: "/art/visionary/heart-of-roses-held.jpg", alt: "A woman in a hat holding Heart of Roses on a wooden staircase" }],
+  },
+  {
     slug: "gentle-earthling",
     title: "Gentle Earthling",
     series: "Soul portraits",
@@ -110,16 +191,6 @@ export const WORKS: readonly Work[] = [
     statement:
       "For the starseeds, the forest bathers, the dreamers, and the ones who feel most at home barefoot on the Earth. A portal for meditation, a protector for your altar, a daily reminder to move softly upon this planet.",
     etsy: "https://www.etsy.com/listing/4420871366",
-  },
-  {
-    slug: "lotus-rising",
-    title: "Lotus Rising",
-    series: "Soul portraits",
-    medium: "Painting on round canvas",
-    aspect: 0.755,
-    image: "/art/peacock.jpg",
-    statement: "A meditating figure above a ring of peacock feathers, river and jungle, with a lotus opening at the base of the circle.",
-    photos: [{ src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding Lotus Rising in the sun" }],
   },
   {
     slug: "free-spirit",
@@ -157,6 +228,16 @@ export const WORKS: readonly Work[] = [
     statement:
       "For the starseeds, the forest bathers, the dreamers, and the ones who still listen for wings in the moonlight. A portal for meditation, a gentle guardian for your altar, a quiet daily reminder to keep the doors between worlds open and your heart soft.",
     etsy: "https://www.etsy.com/listing/4420894812",
+  },
+  {
+    slug: "lotus-rising",
+    title: "Lotus Rising",
+    series: "Soul portraits",
+    medium: "Painting on round canvas",
+    aspect: 0.755,
+    image: "/art/peacock.jpg",
+    statement: "A meditating figure above a ring of peacock feathers, river and jungle, with a lotus opening at the base of the circle.",
+    photos: [{ src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding Lotus Rising in the sun" }],
   },
   // Working title: change it to the real name.
   {
@@ -200,17 +281,6 @@ export const WORKS: readonly Work[] = [
     statement: "A soul portrait painted by hand across the back of a denim jacket: a rising sun, a butterfly and a lotus, to wear close.",
   },
   {
-    slug: "elemental",
-    title: "Elemental",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.725,
-    image: "/art/elemental.jpg",
-    statement:
-      "Born in Bali, inspired by the raw building blocks of life: the first sparks of atoms, protons, and energy that form everything we know. Layer by layer, it became a meditation on the foundations of existence, where the elements meet spirit, and creation begins.",
-    etsy: "https://www.etsy.com/listing/4420900743",
-  },
-  {
     slug: "saraswati",
     title: "Saraswati",
     series: "Visionary",
@@ -219,26 +289,6 @@ export const WORKS: readonly Work[] = [
     image: "/art/saraswati.jpg",
     statement: "The goddess of knowledge, music and the arts, seated on her lotus with the veena and her swan.",
     etsy: "https://www.etsy.com/listing/4589042398",
-  },
-  {
-    slug: "sword-of-discernment",
-    title: "Sword of Discernment",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.73,
-    image: "/art/sword.jpg",
-    statement:
-      "Rising like a phoenix from the ashes, a warrior reclaims his power. Standing above the earth, he raises a flaming sword towards the sky: a declaration of courage and the freedom to choose his path.",
-    etsy: "https://www.etsy.com/listing/4588766048",
-  },
-  {
-    slug: "new-horizons",
-    title: "New Horizons",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 1.32,
-    image: "/art/new-horizons.jpg",
-    statement: "Two women face to face, an open road between them and a lotus sun on the horizon.",
   },
   {
     slug: "soundscape",
@@ -250,61 +300,6 @@ export const WORKS: readonly Work[] = [
     statement:
       "Music sometimes sends me on a journey through time and space, surrendering to the flows and textures and emotions it stirs in me: floating above the clouds and diving into the depths, melting into the ancient mystery of the frequencies.",
     etsy: "https://www.etsy.com/listing/4564921064",
-  },
-  {
-    slug: "prayer-for-a-new-earth",
-    title: "Prayer for a New Earth",
-    series: "Visionary",
-    medium: "Work on paper",
-    aspect: 0.729,
-    image: "/art/visionary/prayer-colour.jpg",
-    statement:
-      "For the star seeds, the shadow-walkers, the dreamers, and the ones quietly holding the vision while everything shifts. A portal for meditation, a fierce guardian for your altar, a silent daily vow to birth something kinder from the ashes of the old.",
-    etsy: "https://www.etsy.com/listing/4420912168",
-    photos: [
-      { src: "/art/visionary/prayer-framed.jpg", alt: "Prayer for a New Earth, framed in a room" },
-      { src: "/art/prayer.jpg", alt: "Prayer for a New Earth as black and white linework, before the colour" },
-    ],
-  },
-  // Working title: change it to the real name.
-  {
-    slug: "heart-of-roses",
-    title: "Heart of Roses",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.75,
-    image: "/art/visionary/heart-of-roses.jpg",
-    statement: "A woman crowned with red roses, serpents winding through her hair, holding a glowing heart.",
-    photos: [{ src: "/art/visionary/heart-of-roses-held.jpg", alt: "A woman in a hat holding Heart of Roses on a wooden staircase" }],
-  },
-  // Working title: change it to the real name.
-  {
-    slug: "golden-serpent",
-    title: "Golden Serpent",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.75,
-    image: "/art/visionary/golden-serpent.jpg",
-    statement: "A golden serpent coils through blossoms and flame, with a hummingbird, an open eye and a ribcage among the flowers.",
-    photos: [{ src: "/art/visionary/golden-serpent-paper.jpg", alt: "Golden Serpent photographed on white" }],
-  },
-  {
-    slug: "light-bearers",
-    title: "Light Bearers",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.75,
-    image: "/art/visionary/light-bearers.jpg",
-    statement: "Women in white hold up glowing lights by a forest river, under a full moon that pours down like a waterfall.",
-  },
-  {
-    slug: "emergence",
-    title: "Emergence",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.8,
-    image: "/art/visionary/emergence.jpg",
-    statement: "Two mirrored figures cradle the Earth in their hands, beneath an open eye and wings of light.",
   },
   {
     slug: "dragon-tiger",

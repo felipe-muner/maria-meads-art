@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Brush, Images, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, Brush, ChevronDown, Images, MessageCircle, X } from "lucide-react";
 import { HERO_WORKS, SERIES, STATUS_LABEL, WORKS, type Series, type Work } from "@/content/site";
 import { chooseWork, startCommission } from "./events";
 
@@ -10,6 +10,31 @@ type Filter = "All" | Series;
 // A series shows as a filter once it has at least one work.
 const FILTERS: readonly Filter[] = ["All", ...SERIES.filter((s) => WORKS.some((w) => w.series === s))];
 const PAINTABLE = new Set(HERO_WORKS.map((w) => w.slug));
+
+/** How many works show before "See more", in the order of WORKS. */
+const FIRST = 14;
+
+/** One wall per screen size; CSS shows the one that fits. */
+const WALLS = [
+  { columns: 2, className: "flex sm:hidden" },
+  { columns: 3, className: "hidden sm:flex lg:hidden" },
+  { columns: 4, className: "hidden lg:flex" },
+] as const;
+
+/**
+ * Deals the works into columns in their order, each into the shortest column so far, so the wall
+ * reads left to right and top to bottom while every picture keeps its own shape.
+ */
+function toColumns(works: readonly Work[], count: number): Work[][] {
+  const columns: Work[][] = Array.from({ length: count }, () => []);
+  const heights: number[] = Array.from({ length: count }, () => 0);
+  for (const work of works) {
+    const shortest = heights.indexOf(Math.min(...heights));
+    columns[shortest].push(work);
+    heights[shortest] += 1 / work.aspect + 0.06;
+  }
+  return columns;
+}
 
 const STATUS_TONE: Record<NonNullable<Work["status"]>, string> = {
   available: "bg-[#42c8c0]/15 text-[#7fe3dc]",
@@ -25,7 +50,10 @@ const STATUS_TONE: Record<NonNullable<Work["status"]>, string> = {
 export function WorksGrid() {
   const [filter, setFilter] = useState<Filter>("All");
   const [open, setOpen] = useState<Work | null>(null);
-  const shown = filter === "All" ? WORKS : WORKS.filter((w) => w.series === filter);
+  const [showAll, setShowAll] = useState(false);
+  const matching = filter === "All" ? WORKS : WORKS.filter((w) => w.series === filter);
+  const shown = showAll ? matching : matching.slice(0, FIRST);
+  const more = matching.length - shown.length;
 
   return (
     <>
@@ -47,44 +75,67 @@ export function WorksGrid() {
         ))}
       </div>
 
-      <ul className="mt-10 columns-2 gap-4 sm:columns-3 lg:columns-4 [&>li]:mb-4 [&>li]:break-inside-avoid">
-        {shown.map((w) => (
-          <li key={w.slug}>
-            <button
-              type="button"
-              onClick={() => setOpen(w)}
-              className="group relative block w-full overflow-hidden rounded-xl bg-[#1a131e] text-left outline-none ring-[#e9b44c] focus-visible:ring-2"
-              style={{ aspectRatio: w.aspect }}
-            >
-              <Image
-                src={w.image}
-                alt={`${w.title} — ${w.medium}`}
-                fill
-                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#120d14]/90 via-[#120d14]/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-              {w.photos && w.photos.length > 0 && (
-                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
-                  <Images className="size-3" />+{w.photos.length} {w.photos.length === 1 ? "photo" : "photos"}
-                </span>
-              )}
-              <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
-                <div>
-                  <p className="font-display text-lg leading-tight text-[#f3ead9] sm:text-xl">{w.title}</p>
-                  <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/55">
-                    {[w.series, w.year].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-                <ArrowUpRight className="size-4 shrink-0 text-[#e9b44c] opacity-0 transition-opacity group-hover:opacity-100" />
-              </div>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {WALLS.map((wall) => (
+        <div key={wall.columns} className={`mt-10 items-start gap-3 sm:gap-4 ${wall.className}`}>
+          {toColumns(shown, wall.columns).map((column, i) => (
+            <ul key={i} className="flex min-w-0 flex-1 flex-col gap-3 sm:gap-4">
+              {column.map((w) => (
+                <li key={w.slug}>
+                  <WorkCard work={w} onOpen={setOpen} />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
+
+      {more > 0 && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80 transition-colors hover:border-[#e9b44c] hover:text-[#e9b44c]"
+          >
+            See more <span className="opacity-60">{more}</span>
+            <ChevronDown className="size-4" />
+          </button>
+        </div>
+      )}
 
       <Lightbox work={open} onClose={() => setOpen(null)} />
     </>
+  );
+}
+
+function WorkCard({ work: w, onOpen }: { work: Work; onOpen: (work: Work) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(w)}
+      className="group relative block w-full overflow-hidden rounded-xl bg-[#1a131e] text-left outline-none ring-[#e9b44c] focus-visible:ring-2"
+      style={{ aspectRatio: w.aspect }}
+    >
+      <Image
+        src={w.image}
+        alt={`${w.title} — ${w.medium}`}
+        fill
+        sizes="(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
+        className="object-cover transition duration-700 group-hover:scale-[1.04]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#120d14]/90 via-[#120d14]/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+      {w.photos && w.photos.length > 0 && (
+        <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
+          <Images className="size-3" />+{w.photos.length} {w.photos.length === 1 ? "photo" : "photos"}
+        </span>
+      )}
+      <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
+        <div>
+          <p className="font-display text-lg leading-tight text-[#f3ead9] sm:text-xl">{w.title}</p>
+          <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/55">{[w.series, w.year].filter(Boolean).join(" · ")}</p>
+        </div>
+        <ArrowUpRight className="size-4 shrink-0 text-[#e9b44c] opacity-0 transition-opacity group-hover:opacity-100" />
+      </div>
+    </button>
   );
 }
 
@@ -136,8 +187,8 @@ function WorkView({ work, onClose, onHero, onCommission }: { work: Work; onClose
   const view = views[photo];
 
   return (
-    <div className="grid max-h-[92vh] grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:grid-rows-1">
-      <div className="relative min-h-[46vh] bg-[#0c090e] lg:min-h-0">
+    <div className="grid max-h-[92vh] overflow-y-auto lg:h-[min(88vh,52rem)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:overflow-hidden">
+      <div className="relative h-[46vh] bg-[#0c090e] lg:h-auto">
         <Image
           key={view.src}
           src={view.src}
@@ -199,7 +250,7 @@ function WorkView({ work, onClose, onHero, onCommission }: { work: Work; onClose
             </div>
           )}
         </dl>
-        <p className="text-[15px] leading-relaxed text-white/70">{work.statement}</p>
+        <p className="whitespace-pre-line text-[15px] leading-relaxed text-white/70">{work.statement}</p>
         <div className="flex flex-wrap items-center gap-2">
           {work.status && (
             <span className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${STATUS_TONE[work.status]}`}>
