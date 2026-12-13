@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Palette, ShoppingBag } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Palette, Quote, ShoppingBag } from "lucide-react";
 import { CommissionForm } from "@/components/commission-form";
 import { CommissionLink, Tiers } from "@/components/commission-link";
 import { HeroStage } from "@/components/hero-stage";
@@ -10,7 +10,7 @@ import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WearableRail } from "@/components/wearable-rail";
 import { WorksGrid } from "@/components/works-grid";
-import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
+import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, TESTIMONIALS, WORKS } from "@/content/site";
 
 const ORIGINALS = WORKS.filter((w) => w.series !== "Wearable art").length;
 const WEARABLES = WORKS.filter((w) => w.series === "Wearable art").length;
@@ -78,6 +78,7 @@ export default function Home() {
         <Works />
         <SoulPortraits />
         <Wearable />
+        <Testimonials />
         <Prints />
         <About />
         <Collectors />
@@ -125,7 +126,7 @@ function Hero() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_15%_10%,rgba(233,180,76,0.14),transparent_70%),radial-gradient(40%_50%_at_90%_90%,rgba(66,200,192,0.12),transparent_70%),radial-gradient(45%_45%_at_60%_40%,rgba(155,111,242,0.1),transparent_70%)]"
       />
-      <div className="hero-recede mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-stretch lg:gap-16 lg:px-12 lg:pb-14 lg:pt-14">
+      <div className="hero-recede mx-auto grid max-w-[1440px] gap-12 px-5 pb-16 pt-10 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-stretch lg:gap-10 xl:gap-16 lg:px-12 lg:pb-14 lg:pt-14">
         <div className="flex min-w-0 flex-col justify-center">
           <Reveal>
             <Kicker>Visionary painter · soul portraits · wearable art</Kicker>
@@ -139,7 +140,10 @@ function Hero() {
             </h1>
           </Reveal>
           {/* On phones the buttons come straight after the title, so they show without scrolling. */}
-          <Reveal delay={160} className="order-2 lg:order-none">
+          <Reveal delay={300} className="order-2 mt-10 lg:hidden">
+            <HeroPhoto sizes="(min-width: 640px) 28rem, 92vw" className="max-w-md" />
+          </Reveal>
+          <Reveal delay={160} className="order-3 lg:order-none">
             <p className="mt-8 max-w-[32rem] lg:mt-7 text-[17px] leading-relaxed text-white/65 sm:text-lg">
               {HERO.intro}
             </p>
@@ -162,7 +166,7 @@ function Hero() {
               See the works <ArrowDownRight className="size-5" />
             </a>
           </Reveal>
-          <Reveal delay={360} className="order-3 mt-12 lg:order-none">
+          <Reveal delay={360} className="order-4 mt-12 lg:order-none">
             <dl className="grid max-w-[36rem] grid-cols-2 gap-x-8 gap-y-6 border-t border-white/10 pt-6 sm:grid-cols-3">
               {STATS.map((s) => (
                 <div key={s.l} className="flex flex-col gap-1">
@@ -174,11 +178,28 @@ function Hero() {
           </Reveal>
         </div>
         {/* min-w-0: lets the canvas shrink when the screen gets narrower (rotating a phone, resizing a window). */}
-        <Reveal delay={120} from="right" className="flex min-w-0 flex-col">
-          <HeroStage />
+        {/* On computers Maria's photo stands beside the canvas. */}
+        <Reveal delay={120} from="right" className="flex min-w-0 flex-col lg:grid lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] lg:gap-5">
+          <HeroPhoto sizes="22vw" className="hidden lg:block lg:self-center" />
+          {/* A flex column that stretches to the row's height, so the canvas can fill its card. */}
+          <div className="flex min-w-0 flex-col">
+            <HeroStage />
+          </div>
         </Reveal>
       </div>
     </PinnedHero>
+  );
+}
+
+/** The collage of Maria at work, at the top of the page. */
+function HeroPhoto({ sizes, className = "" }: { sizes: string; className?: string }) {
+  return (
+    <figure
+      className={`relative w-full overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#1a131e] ${className}`}
+      style={{ aspectRatio: `${HERO.photo.width} / ${HERO.photo.height}` }}
+    >
+      <Image src={HERO.photo.image} alt={HERO.photo.alt} fill sizes={sizes} className="object-cover" />
+    </figure>
   );
 }
 
@@ -289,6 +310,51 @@ function Wearable() {
             Paint me a jacket <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </CommissionLink>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section id="testimonials" className="relative isolate scroll-mt-16 border-t border-white/[0.07] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_8%_25%,rgba(233,180,76,0.08),transparent_70%),radial-gradient(40%_50%_at_92%_85%,rgba(155,111,242,0.09),transparent_70%)]"
+      />
+      <div className="mx-auto max-w-[1440px]">
+        <SectionHead
+          kicker="Testimonials"
+          title={
+            <>
+              In their <em className="text-[#e9b44c]">own words.</em>
+            </>
+          }
+        />
+        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+          {TESTIMONIALS.map((t, i) => (
+            <Reveal key={t.name} delay={i * 90} className="h-full">
+              <figure className="grid h-full overflow-hidden rounded-2xl border border-white/10 bg-[#1a131e] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+                <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-[26rem]">
+                  <Image src={t.photo} alt={t.alt} fill sizes="(min-width: 1024px) 21vw, (min-width: 640px) 40vw, 92vw" className="object-cover" />
+                </div>
+                <figcaption className="flex flex-col gap-6 p-6 sm:p-8">
+                  <Quote aria-hidden className="size-7 text-[#e9b44c]" />
+                  {/* A short quote gets bigger type, so it fills its card. */}
+                  <blockquote
+                    className={`font-display text-[#f3ead9] ${t.words.length < 200 ? "text-[1.6rem] leading-[1.3] sm:text-[1.9rem]" : "text-[1.3rem] leading-[1.45]"}`}
+                  >
+                    {t.words}
+                  </blockquote>
+                  <div className="mt-auto border-t border-white/10 pt-5">
+                    <p className="font-display text-2xl leading-none">{t.name}</p>
+                    <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{t.piece}</p>
+                  </div>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -429,12 +495,12 @@ function Collectors() {
             </>
           }
         />
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid max-w-[60rem] gap-4 sm:grid-cols-2">
           {COLLECTORS.map((c, i) => (
             <Reveal key={c.image} delay={i * 90} className="h-full">
               <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#1a131e]">
                 <div className="relative aspect-[4/5]">
-                  <Image src={c.image} alt={c.caption} fill sizes="(min-width: 768px) 31vw, 92vw" className="object-cover" />
+                  <Image src={c.image} alt={c.caption} fill sizes="(min-width: 1024px) 30rem, (min-width: 640px) 46vw, 92vw" className="object-cover" />
                 </div>
                 <figcaption className="p-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">{c.caption}</figcaption>
               </figure>

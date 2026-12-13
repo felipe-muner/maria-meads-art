@@ -141,7 +141,7 @@ export const WORKS: readonly Work[] = [
     medium: "Painting",
     aspect: 0.75,
     image: "/art/visionary/golden-serpent.jpg",
-    statement: "A golden serpent coils through blossoms and flame, with a hummingbird, an open eye and a ribcage among the flowers.",
+    statement: "At first you must suffer in order to feel the depth of beauty that is alive within you.. at first you must die in order to truly live.",
     photos: [{ src: "/art/visionary/golden-serpent-paper.jpg", alt: "Golden Serpent photographed on white" }],
   },
   {
@@ -401,6 +401,46 @@ export const WORKS: readonly Work[] = [
     image: "/art/wear/violet-bloom-jeans.jpg",
     statement: "Flared jeans painted down the leg with violet blooms and curling leaves.",
   },
+  // Working title: change it to the real name.
+  {
+    slug: "island-time",
+    title: "Island Time",
+    series: "Wearable art",
+    medium: "Hand-painted denim jacket",
+    aspect: 0.562,
+    image: "/art/wear/island-time.jpg",
+    statement: "A monkey lounges in a beach chair with a cocktail, under palm trees and a red sun, with bananas painted across the shoulders.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "blossom-shorts",
+    title: "Blossom Shorts",
+    series: "Wearable art",
+    medium: "Hand-painted denim shorts",
+    aspect: 0.461,
+    image: "/art/wear/blossom-shorts.jpg",
+    statement: "Cut-off denim shorts with a little landscape of pink blossom trees and green hills.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "cosmic-flow-jeans",
+    title: "Cosmic Flow",
+    series: "Wearable art",
+    medium: "Hand-painted black jeans",
+    aspect: 0.341,
+    image: "/art/wear/cosmic-flow-jeans.jpg",
+    statement: "Black jeans with purple, gold and pink currents flowing down one leg.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "cowrie-waves",
+    title: "Cowrie Waves",
+    series: "Wearable art",
+    medium: "Hand-painted denim jacket, cowrie shells",
+    aspect: 0.579,
+    image: "/art/wear/cowrie-waves.jpg",
+    statement: "Black and white waves ripple down the back and sleeve, edged with a row of cowrie shells.",
+  },
   {
     slug: "take-it-easy",
     title: "Take It Easy",
@@ -555,7 +595,28 @@ export const STUDIO_GALLERY = [
 export const COLLECTORS = [
   { image: "/art/collector-peacock.jpg", caption: "Lotus Rising" },
   { image: "/art/collector-elephant.jpg", caption: "Free Spirit, on its wall" },
-  { image: "/art/soul/treehouse-held.jpg", caption: "A round canvas and its owner" },
+] as const;
+
+/**
+ * Testimonials: a photo of the client with their piece, and their own words, kept exactly as they wrote them.
+ * The first one is the first on the page. To add one, copy a block and put the photo in public/art/testimonials/.
+ */
+export const TESTIMONIALS = [
+  {
+    name: "Emma",
+    piece: "Soul portrait",
+    photo: "/art/soul/treehouse-held.jpg",
+    alt: "Emma at home, holding her round soul portrait",
+    words:
+      "I have a little foldable Thai cushion on the floor for tarot readings, journaling, just alone time in general. I put the painting right across from it propped up on an old tarot book my aunt gave me. It’s always there as a gentle reminder of who I am. The colours are so comforting and it blends into my home magically. I love it, thank you Maria!",
+  },
+  {
+    name: "Will",
+    piece: "Soul portrait on a denim jacket",
+    photo: "/art/testimonials/will-jacket.jpg",
+    alt: "Will on the beach at sunset, wearing the jacket with their soul portrait painted on the back",
+    words: "I love my jacket, I get so many questions when I wear it.. it’s a great conversation starter! And totally unique to me.",
+  },
 ] as const;
 
 export const FAQ = [
@@ -591,6 +652,12 @@ export const FAQ = [
 /** The first screen, in Maria's words. The second line of the title shows in her colours. */
 export const HERO = {
   title: ["Born to create.", "Made to be free."],
+  photo: {
+    image: "/art/maria-at-work.jpg",
+    alt: "Maria at work: painting by the water, on a round canvas and on denim, at her stall of paintings, and holding Resonance",
+    width: 1086,
+    height: 1448,
+  },
   intro:
     "I’m Maria, a visionary artist and creative spirit who chose freedom and a life devoted to what sets my soul on fire. Inspired by nature, human connection and the magic of the unseen, I create meaningful paintings and personalised Soul Portraits to share beauty with the world and remind us of the magic that exists within and around us.",
 };

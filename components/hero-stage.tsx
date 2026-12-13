@@ -71,7 +71,7 @@ export function HeroStage() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         {/* Palette: the paintings as daubs of paint */}
         <ul className="flex items-center gap-2" aria-label="Choose a painting">
           {HERO_WORKS.map((w, i) => (
