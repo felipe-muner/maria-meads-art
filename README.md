@@ -25,9 +25,10 @@ To see it on your computer while you edit: `npm run dev`.
 
 ## Soul portrait pictures
 
-They live in `public/art/soul/`. In `content/site.ts`, `SOUL_PORTRAIT_COVER` is the main picture,
-`PROCESS` has one picture per step, and `SOUL_PORTRAIT_WALL` is the wall of more portraits under the
-steps (add a line with the picture's width and height to add one).
+They live in `public/art/soul/`. In `content/site.ts`, `SOUL_PORTRAIT_COVER` is the main picture
+of the soul portrait section and `PROCESS` has one picture per step. The soul portraits themselves
+are works in `WORKS` with `series: "Soul portraits"`. Extra photos of a work (for example at its new
+home) go in its `photos` list and show when the work is opened.
 
 The commission form has no server. It opens a WhatsApp chat with Maria (`ARTIST.whatsapp`) with
 the visitor's message already typed. If `ARTIST.whatsapp` is empty it opens an email when

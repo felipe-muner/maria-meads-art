@@ -58,6 +58,11 @@ export interface Work {
   size?: string;
   year?: number;
   status?: "available" | "sold" | "commission";
+
+  // Optional. More photos of the same work, shown when it is opened, for example
+  // the work in its new home:
+  //   photos: [{ src: "/art/soul/free-spirit-wall.jpg", alt: "Free Spirit on a cream wall" }],
+  photos?: readonly { src: string; alt: string }[];
 }
 
 export const WORKS: readonly Work[] = [
@@ -113,17 +118,22 @@ export const WORKS: readonly Work[] = [
     aspect: 0.755,
     image: "/art/peacock.jpg",
     statement: "A meditating figure above a ring of peacock feathers, river and jungle, with a lotus opening at the base of the circle.",
+    photos: [{ src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding Lotus Rising in the sun" }],
   },
   {
     slug: "free-spirit",
     title: "Free Spirit",
     series: "Soul portraits",
     medium: "Painting on round canvas",
-    aspect: 0.75,
-    image: "/art/elephant.jpg",
+    aspect: 1,
+    image: "/art/soul/free-spirit.jpg",
     statement:
       "When we are the true expression of who we are, unapologetically, we shine. An ode to the nurturing strength of the majestic elephant and the gentleness of the daisies. Strong but soft feminine energy. Unconditional love.",
     etsy: "https://www.etsy.com/listing/4420939606",
+    photos: [
+      { src: "/art/soul/free-spirit-at-home.jpg", alt: "A young woman making a heart with her hands beside Free Spirit on her wall" },
+      { src: "/art/soul/free-spirit-wall.jpg", alt: "Free Spirit hanging on a cream wall" },
+    ],
   },
   {
     slug: "beauty-reflected",
@@ -146,6 +156,48 @@ export const WORKS: readonly Work[] = [
     statement:
       "For the starseeds, the forest bathers, the dreamers, and the ones who still listen for wings in the moonlight. A portal for meditation, a gentle guardian for your altar, a quiet daily reminder to keep the doors between worlds open and your heart soft.",
     etsy: "https://www.etsy.com/listing/4420894812",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "the-treehouse",
+    title: "The Treehouse",
+    series: "Soul portraits",
+    medium: "Painting on round canvas",
+    aspect: 0.75,
+    image: "/art/soul/treehouse.jpg",
+    statement:
+      "A treehouse beside a glowing river under the full moon. A winged spirit rises over the water, a faerie rests on the bank, and friends gather round a fire on the far side.",
+    photos: [{ src: "/art/soul/treehouse-held.jpg", alt: "A woman smiling as she holds The Treehouse" }],
+  },
+  // Working title (the words on the piece): change it to the real name.
+  {
+    slug: "go-where-you-feel-most-alive",
+    title: "Go Where You Feel Most Alive",
+    series: "Soul portraits",
+    medium: "Painting on handmade paper, wooden hanger",
+    aspect: 0.75,
+    image: "/art/soul/most-alive-scroll.jpg",
+    statement: "A beach at sunset inside a ring of palm leaves and frangipani, with a double spiral rising through it and the words above and below.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "owl-and-waterfall",
+    title: "Owl and Waterfall",
+    series: "Soul portraits",
+    medium: "Painting on handmade paper, wooden hanger",
+    aspect: 0.75,
+    image: "/art/soul/waterfall-scroll.jpg",
+    statement: "A barn owl spreads its wings beneath a waterfall and the moon, with two wolves howling at its feet.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "soul-portrait-jacket",
+    title: "Soul Portrait Jacket",
+    series: "Soul portraits",
+    medium: "Hand-painted denim jacket",
+    aspect: 0.75,
+    image: "/art/soul/denim-jacket.jpg",
+    statement: "A soul portrait painted by hand across the back of a denim jacket: a rising sun, a butterfly and a lotus, to wear close.",
   },
   {
     slug: "elemental",
@@ -315,29 +367,6 @@ export const PROCESS = [
     body: "Your finished portrait, signed and on its way home to you.",
   },
 ] as const;
-
-/**
- * More soul portraits, shown under the steps. width and height are the picture's size in pixels.
- * Give a picture a caption to show it on the picture, or leave the caption out.
- */
-export const SOUL_PORTRAIT_WALL: readonly { src: string; alt: string; width: number; height: number; caption?: string }[] = [
-  {
-    src: "/art/soul/free-spirit-at-home.jpg",
-    alt: "A young woman making a heart with her hands beside her soul portrait on the wall",
-    width: 899,
-    height: 1419,
-    caption: "Free Spirit, at home",
-  },
-  { src: "/art/soul/beauty-reflected.jpg", alt: "Beauty Reflected, a lioness and a woman above water, on a round canvas", width: 1600, height: 1600, caption: "Beauty Reflected" },
-  { src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding her round soul portrait in the sun", width: 1600, height: 1200, caption: "Lotus Rising" },
-  { src: "/art/soul/denim-jacket.jpg", alt: "A soul portrait painted on the back of a denim jacket", width: 1200, height: 1600, caption: "On denim" },
-  { src: "/art/soul/faerie-portal.jpg", alt: "Faerie Portal, faeries and mushrooms around a glowing portal in a tree", width: 1600, height: 1600, caption: "Faerie Portal" },
-  { src: "/art/soul/treehouse.jpg", alt: "A round soul portrait: a treehouse beside a glowing river under the moon", width: 750, height: 1000 },
-  { src: "/art/soul/most-alive-scroll.jpg", alt: "A soul portrait on a hanging scroll with the words Go where you feel most alive", width: 1200, height: 1600, caption: "Go where you feel most alive" },
-  { src: "/art/soul/free-spirit.jpg", alt: "Free Spirit, an elephant, two hummingbirds and a waterfall, on a round canvas", width: 1600, height: 1600, caption: "Free Spirit" },
-  { src: "/art/soul/waterfall-scroll.jpg", alt: "A soul portrait on a hanging scroll: a waterfall between great wings under the moon", width: 1200, height: 1600 },
-  { src: "/art/soul/free-spirit-wall.jpg", alt: "Free Spirit hanging on a cream wall", width: 1600, height: 1200, caption: "Free Spirit, on its wall" },
-];
 
 export type CommissionType = "Soul portrait" | "Custom canvas" | "Hand-painted denim";
 

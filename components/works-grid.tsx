@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Brush, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, Brush, Images, MessageCircle, X } from "lucide-react";
 import { HERO_WORKS, SERIES, STATUS_LABEL, WORKS, type Series, type Work } from "@/content/site";
 import { chooseWork, startCommission } from "./events";
 
@@ -64,6 +64,11 @@ export function WorksGrid() {
                 className="object-cover transition duration-700 group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#120d14]/90 via-[#120d14]/10 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+              {w.photos && w.photos.length > 0 && (
+                <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/85 backdrop-blur-sm">
+                  <Images className="size-3" />+{w.photos.length} {w.photos.length === 1 ? "photo" : "photos"}
+                </span>
+              )}
               <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
                 <div>
                   <p className="font-display text-lg leading-tight text-[#f3ead9] sm:text-xl">{w.title}</p>
@@ -119,83 +124,118 @@ function Lightbox({ work, onClose }: { work: Work | null; onClose: () => void })
       }}
       className="m-auto w-[min(96vw,72rem)] max-w-none overflow-hidden rounded-2xl border border-white/10 bg-[#120d14] p-0 text-[#f3ead9] shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
-      {work && (
-        <div className="grid max-h-[92vh] grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:grid-rows-1">
-          <div className="relative min-h-[46vh] bg-[#0c090e] lg:min-h-0">
-            <Image src={work.image} alt={work.title} fill sizes="(min-width: 1024px) 60vw, 96vw" className="object-contain p-3 sm:p-6" priority />
-          </div>
-          <div className="flex flex-col gap-5 overflow-y-auto p-6 sm:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e9b44c]">{work.series}</p>
-                <h3 className="font-display mt-2 text-4xl leading-none sm:text-5xl">{work.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close"
-                className="grid size-10 shrink-0 place-items-center rounded-full border border-white/12 text-white/70 transition-colors hover:border-white/40 hover:text-white"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <dl className="flex flex-wrap gap-x-8 gap-y-3 border-y border-white/10 py-4 font-mono text-[10.5px] uppercase tracking-[0.16em]">
-              <div>
-                <dt className="text-white/40">Medium</dt>
-                <dd className="mt-1 text-white/80">{work.medium}</dd>
-              </div>
-              {work.size && (
-                <div>
-                  <dt className="text-white/40">Size</dt>
-                  <dd className="mt-1 text-white/80">{work.size}</dd>
-                </div>
-              )}
-              {work.year && (
-                <div>
-                  <dt className="text-white/40">Year</dt>
-                  <dd className="mt-1 text-white/80">{work.year}</dd>
-                </div>
-              )}
-            </dl>
-            <p className="text-[15px] leading-relaxed text-white/70">{work.statement}</p>
-            <div className="flex flex-wrap items-center gap-2">
-              {work.status && (
-                <span className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${STATUS_TONE[work.status]}`}>
-                  {STATUS_LABEL[work.status]}
-                </span>
-              )}
-              {work.etsy && (
-                <a
-                  href={work.etsy}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-white/8 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 transition-colors hover:bg-white/15"
-                >
-                  {work.series === "Wearable art" ? "See it on Etsy" : "Print on Etsy"}
-                </a>
-              )}
-            </div>
-            <div className="mt-auto flex flex-wrap gap-3 pt-2">
-              {PAINTABLE.has(work.slug) && (
-                <button
-                  type="button"
-                  onClick={toHero}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#e9b44c] px-5 text-sm font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
-                >
-                  <Brush className="size-4" /> Paint it yourself
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={toCommission}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-white/85 transition-colors hover:border-[#e9b44c] hover:text-[#e9b44c]"
-              >
-                <MessageCircle className="size-4" /> {work.status === "commission" || work.status === "sold" ? "Commission something like it" : "Ask about the original"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {work && <WorkView key={work.slug} work={work} onClose={onClose} onHero={toHero} onCommission={toCommission} />}
     </dialog>
+  );
+}
+
+function WorkView({ work, onClose, onHero, onCommission }: { work: Work; onClose: () => void; onHero: () => void; onCommission: () => void }) {
+  // The work first, then any extra photos of it.
+  const views = [{ src: work.image, alt: work.title }, ...(work.photos ?? [])];
+  const [photo, setPhoto] = useState(0);
+  const view = views[photo];
+
+  return (
+    <div className="grid max-h-[92vh] grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:grid-rows-1">
+      <div className="relative min-h-[46vh] bg-[#0c090e] lg:min-h-0">
+        <Image
+          key={view.src}
+          src={view.src}
+          alt={view.alt}
+          fill
+          sizes="(min-width: 1024px) 60vw, 96vw"
+          className={`object-contain p-3 sm:p-6 ${views.length > 1 ? "pb-20 sm:pb-24" : ""}`}
+          priority
+        />
+        {views.length > 1 && (
+          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2 sm:bottom-5">
+            {views.map((v, i) => (
+              <button
+                key={v.src}
+                type="button"
+                onClick={() => setPhoto(i)}
+                aria-label={`Photo ${i + 1} of ${views.length}`}
+                aria-pressed={i === photo}
+                className={`relative size-12 overflow-hidden rounded-lg border-2 transition sm:size-14 ${
+                  i === photo ? "border-[#e9b44c]" : "border-white/15 opacity-60 hover:opacity-100"
+                }`}
+              >
+                <Image src={v.src} alt="" fill sizes="56px" className="object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col gap-5 overflow-y-auto p-6 sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#e9b44c]">{work.series}</p>
+            <h3 className="font-display mt-2 text-4xl leading-none sm:text-5xl">{work.title}</h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-white/12 text-white/70 transition-colors hover:border-white/40 hover:text-white"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+        <dl className="flex flex-wrap gap-x-8 gap-y-3 border-y border-white/10 py-4 font-mono text-[10.5px] uppercase tracking-[0.16em]">
+          <div>
+            <dt className="text-white/40">Medium</dt>
+            <dd className="mt-1 text-white/80">{work.medium}</dd>
+          </div>
+          {work.size && (
+            <div>
+              <dt className="text-white/40">Size</dt>
+              <dd className="mt-1 text-white/80">{work.size}</dd>
+            </div>
+          )}
+          {work.year && (
+            <div>
+              <dt className="text-white/40">Year</dt>
+              <dd className="mt-1 text-white/80">{work.year}</dd>
+            </div>
+          )}
+        </dl>
+        <p className="text-[15px] leading-relaxed text-white/70">{work.statement}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          {work.status && (
+            <span className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${STATUS_TONE[work.status]}`}>
+              {STATUS_LABEL[work.status]}
+            </span>
+          )}
+          {work.etsy && (
+            <a
+              href={work.etsy}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/8 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 transition-colors hover:bg-white/15"
+            >
+              {work.series === "Wearable art" ? "See it on Etsy" : "Print on Etsy"}
+            </a>
+          )}
+        </div>
+        <div className="mt-auto flex flex-wrap gap-3 pt-2">
+          {PAINTABLE.has(work.slug) && (
+            <button
+              type="button"
+              onClick={onHero}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#e9b44c] px-5 text-sm font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
+            >
+              <Brush className="size-4" /> Paint it yourself
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onCommission}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm text-white/85 transition-colors hover:border-[#e9b44c] hover:text-[#e9b44c]"
+          >
+            <MessageCircle className="size-4" /> {work.status === "commission" || work.status === "sold" ? "Commission something like it" : "Ask about the original"}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
