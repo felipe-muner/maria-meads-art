@@ -9,7 +9,7 @@ import { InstagramIcon } from "@/components/instagram-icon";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WorksGrid } from "@/components/works-grid";
-import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
+import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, SOUL_PORTRAIT_WALL, STUDIO_GALLERY, WORKS } from "@/content/site";
 
 const ORIGINALS = WORKS.filter((w) => w.series !== "Wearable art").length;
 const WEARABLES = WORKS.filter((w) => w.series === "Wearable art").length;
@@ -241,7 +241,8 @@ function SoulPortraits() {
         <div className="mt-10 lg:mt-16">
           <ProcessStory />
         </div>
-        <Reveal delay={100} className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-0">
+        <SoulPortraitWall />
+        <Reveal delay={100} className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-16">
               <a
                 href={whatsappLink(SOUL_PORTRAIT_ASK)}
                 target="_blank"
@@ -261,6 +262,41 @@ function SoulPortraits() {
         </Reveal>
       </div>
     </section>
+  );
+}
+
+/** Every other soul portrait, in a masonry wall that keeps each picture's own shape. */
+function SoulPortraitWall() {
+  return (
+    <div className="mt-16 lg:mt-24">
+      <Reveal className="border-b border-white/10 pb-5">
+        <h3 className="font-display text-3xl leading-tight sm:text-4xl">More soul portraits</h3>
+      </Reveal>
+      <div className="mt-8 columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
+        {SOUL_PORTRAIT_WALL.map((p, i) => (
+          <Reveal key={p.src} delay={(i % 4) * 80} className="mb-3 break-inside-avoid sm:mb-4">
+            <figure className="group relative overflow-hidden rounded-2xl bg-[#1a131e]">
+              <Image
+                src={p.src}
+                alt={p.alt}
+                width={p.width}
+                height={p.height}
+                sizes="(min-width: 1024px) 23vw, (min-width: 768px) 31vw, 46vw"
+                className="h-auto w-full transition duration-700 group-hover:scale-[1.04]"
+              />
+              {p.caption && (
+                <>
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+                  <figcaption className="absolute inset-x-3 bottom-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 sm:inset-x-4 sm:bottom-4">
+                    {p.caption}
+                  </figcaption>
+                </>
+              )}
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </div>
   );
 }
 

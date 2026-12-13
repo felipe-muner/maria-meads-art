@@ -7,7 +7,8 @@ import { HERO_WORKS, SERIES, STATUS_LABEL, WORKS, type Series, type Work } from 
 import { chooseWork, startCommission } from "./events";
 
 type Filter = "All" | Series;
-const FILTERS: readonly Filter[] = ["All", ...SERIES];
+// A series shows as a filter once it has at least one work.
+const FILTERS: readonly Filter[] = ["All", ...SERIES.filter((s) => WORKS.some((w) => w.series === s))];
 const PAINTABLE = new Set(HERO_WORKS.map((w) => w.slug));
 
 const STATUS_TONE: Record<NonNullable<Work["status"]>, string> = {

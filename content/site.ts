@@ -115,13 +115,37 @@ export const WORKS: readonly Work[] = [
     statement: "A meditating figure above a ring of peacock feathers, river and jungle, with a lotus opening at the base of the circle.",
   },
   {
-    slug: "keeper-of-the-waterfall",
-    title: "Keeper of the Waterfall",
-    series: "Animals & nature",
+    slug: "free-spirit",
+    title: "Free Spirit",
+    series: "Soul portraits",
     medium: "Painting on round canvas",
     aspect: 0.75,
     image: "/art/elephant.jpg",
-    statement: "An elephant over a waterfall at sunrise, with two hummingbirds and a ring of daisies closing the circle.",
+    statement:
+      "When we are the true expression of who we are, unapologetically, we shine. An ode to the nurturing strength of the majestic elephant and the gentleness of the daisies. Strong but soft feminine energy. Unconditional love.",
+    etsy: "https://www.etsy.com/listing/4420939606",
+  },
+  {
+    slug: "beauty-reflected",
+    title: "Beauty Reflected",
+    series: "Soul portraits",
+    medium: "Painting on round canvas",
+    aspect: 1,
+    image: "/art/soul/beauty-reflected.jpg",
+    statement:
+      "Such strength of heart and spirit it takes to dive deep into your wildness. Moments of seeing the universe and yourself in the eyes of another.",
+    etsy: "https://www.etsy.com/listing/4420931227",
+  },
+  {
+    slug: "faerie-portal",
+    title: "Faerie Portal",
+    series: "Soul portraits",
+    medium: "Painting on round canvas",
+    aspect: 1,
+    image: "/art/soul/faerie-portal.jpg",
+    statement:
+      "For the starseeds, the forest bathers, the dreamers, and the ones who still listen for wings in the moonlight. A portal for meditation, a gentle guardian for your altar, a quiet daily reminder to keep the doors between worlds open and your heart soft.",
+    etsy: "https://www.etsy.com/listing/4420894812",
   },
   {
     slug: "elemental",
@@ -158,7 +182,7 @@ export const WORKS: readonly Work[] = [
   {
     slug: "new-horizons",
     title: "New Horizons",
-    series: "Soul portraits",
+    series: "Visionary",
     medium: "Painting",
     aspect: 1.32,
     image: "/art/new-horizons.jpg",
@@ -251,11 +275,13 @@ export const SOUL_PORTRAIT_TIERS: readonly Tier[] = [
   { name: "Round", size: "Round canvas", note: "A mandala composition inside a circle" },
 ];
 
-/** The picture before the soul-portrait steps start, and again at the end. */
+// Soul portrait pictures live in public/art/soul/.
+
+/** The main soul-portrait picture, shown before the steps start. */
 export const SOUL_PORTRAIT_COVER = {
-  image: "/art/gentle-earthling.jpg",
-  alt: "Gentle Earthling, a soul portrait in leaves and butterflies",
-  caption: "Gentle Earthling · a soul portrait",
+  image: "/art/soul/two-tigers.jpg",
+  alt: "A soul portrait: a meditating figure glowing between two tigers, in a carved golden frame",
+  caption: "A soul portrait",
 };
 
 /** The four steps. Each picture shows while its step is read. */
@@ -263,32 +289,55 @@ export const PROCESS = [
   {
     step: "01",
     title: "The listening",
-    image: "/art/studio-2.jpg",
-    alt: "Finished canvases on easels in front of a window",
+    image: "/art/soul/gentle-earthling.jpg",
+    alt: "Gentle Earthling, a soul portrait of a woman crowned with horns, leaves and butterflies",
     body: "Message me on WhatsApp and I send you ten questions about your story: the places, symbols and colours that hold you.",
   },
   {
     step: "02",
     title: "Sketch & symbols",
-    image: "/art/prayer.jpg",
-    alt: "Prayer for a New Earth, black and white linework",
+    image: "/art/soul/sketch.jpg",
+    alt: "Pencil sketch for a soul portrait: sacred geometry, a spiral and roots",
     body: "The composition comes first, so the painting means what you need it to mean before a drop of colour.",
   },
   {
     step: "03",
     title: "Layers",
-    image: "/art/detail-coral.jpg",
-    alt: "Close detail of coral and shell from Balance",
+    image: "/art/soul/two-tigers-easel.jpg",
+    alt: "The two tigers soul portrait on the easel",
     body: "Colour goes on slowly, layer over layer, until the painting starts to glow.",
   },
   {
     step: "04",
     title: "Unveiling",
-    image: "/art/gentle-earthling.jpg",
-    alt: "Gentle Earthling, a finished soul portrait",
+    image: "/art/soul/treehouse-held.jpg",
+    alt: "A woman smiling as she holds her finished round soul portrait",
     body: "Your finished portrait, signed and on its way home to you.",
   },
 ] as const;
+
+/**
+ * More soul portraits, shown under the steps. width and height are the picture's size in pixels.
+ * Give a picture a caption to show it on the picture, or leave the caption out.
+ */
+export const SOUL_PORTRAIT_WALL: readonly { src: string; alt: string; width: number; height: number; caption?: string }[] = [
+  {
+    src: "/art/soul/free-spirit-at-home.jpg",
+    alt: "A young woman making a heart with her hands beside her soul portrait on the wall",
+    width: 899,
+    height: 1419,
+    caption: "Free Spirit, at home",
+  },
+  { src: "/art/soul/beauty-reflected.jpg", alt: "Beauty Reflected, a lioness and a woman above water, on a round canvas", width: 1600, height: 1600, caption: "Beauty Reflected" },
+  { src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding her round soul portrait in the sun", width: 1600, height: 1200, caption: "Lotus Rising" },
+  { src: "/art/soul/denim-jacket.jpg", alt: "A soul portrait painted on the back of a denim jacket", width: 1200, height: 1600, caption: "On denim" },
+  { src: "/art/soul/faerie-portal.jpg", alt: "Faerie Portal, faeries and mushrooms around a glowing portal in a tree", width: 1600, height: 1600, caption: "Faerie Portal" },
+  { src: "/art/soul/treehouse.jpg", alt: "A round soul portrait: a treehouse beside a glowing river under the moon", width: 750, height: 1000 },
+  { src: "/art/soul/most-alive-scroll.jpg", alt: "A soul portrait on a hanging scroll with the words Go where you feel most alive", width: 1200, height: 1600, caption: "Go where you feel most alive" },
+  { src: "/art/soul/free-spirit.jpg", alt: "Free Spirit, an elephant, two hummingbirds and a waterfall, on a round canvas", width: 1600, height: 1600, caption: "Free Spirit" },
+  { src: "/art/soul/waterfall-scroll.jpg", alt: "A soul portrait on a hanging scroll: a waterfall between great wings under the moon", width: 1200, height: 1600 },
+  { src: "/art/soul/free-spirit-wall.jpg", alt: "Free Spirit hanging on a cream wall", width: 1600, height: 1200, caption: "Free Spirit, on its wall" },
+];
 
 export type CommissionType = "Soul portrait" | "Custom canvas" | "Hand-painted denim";
 
@@ -338,7 +387,7 @@ export const STUDIO_GALLERY = [
 /** Photos of people with their paintings. Ask them first, or delete their line. */
 export const COLLECTORS = [
   { image: "/art/collector-peacock.jpg", caption: "Lotus Rising" },
-  { image: "/art/collector-elephant.jpg", caption: "Keeper of the Waterfall, on its wall" },
+  { image: "/art/collector-elephant.jpg", caption: "Free Spirit, on its wall" },
   { image: "/art/collector-night.jpg", caption: "A round canvas and its owner" },
 ] as const;
 
@@ -561,7 +610,7 @@ export const SOUL_PORTRAITS: Record<SoulPortraitKind, SoulPortraitForm> = {
     namePlaceholder: "So I know whose story this is",
     opening: (name) => `Hi Maria, it's ${name}! Here are my answers for my soul portrait ✨`,
     story: (name) => `Your story${name ? `, ${name}` : ""}.`,
-    image: { src: "/art/gentle-earthling.jpg", alt: "Gentle Earthling, a soul portrait", caption: "Gentle Earthling · a soul portrait", width: 1184, height: 1600 },
+    image: { src: "/art/soul/two-tigers.jpg", alt: "A soul portrait: a meditating figure between two tigers, in a carved golden frame", caption: "A soul portrait", width: 1085, height: 1449 },
     questions: SOUL_QUESTIONS,
   },
   gift: {
@@ -578,7 +627,7 @@ export const SOUL_PORTRAITS: Record<SoulPortraitKind, SoulPortraitForm> = {
     recipient: { label: "Who is it for?", placeholder: "Their name" },
     opening: (name, recipient) => `Hi Maria, it's ${name}! Here are my answers for a soul portrait gift${recipient ? ` for ${recipient}` : ""} 🎁`,
     story: (_name, recipient) => (recipient ? `${recipient}’s story.` : "Their story."),
-    image: { src: "/art/peacock.jpg", alt: "Lotus Rising, a round soul portrait", caption: "Lotus Rising · a soul portrait", width: 1208, height: 1600 },
+    image: { src: "/art/soul/lotus-rising-held.jpg", alt: "A woman in a hat holding her round soul portrait in the sun", caption: "Lotus Rising · a soul portrait", width: 1600, height: 1200 },
     questions: GIFT_QUESTIONS,
   },
   couple: {
@@ -595,7 +644,7 @@ export const SOUL_PORTRAITS: Record<SoulPortraitKind, SoulPortraitForm> = {
     namePlaceholder: "Both names, or just yours if answering separately",
     opening: (name) => `Hi Maria, it's ${name}! Here are our answers for our couples soul portrait 💞`,
     story: (name) => `Your story${name ? `, ${name}` : ""}.`,
-    image: { src: "/art/new-horizons.jpg", alt: "New Horizons, two women face to face", caption: "New Horizons · a soul portrait", width: 1280, height: 969 },
+    image: { src: "/art/soul/beauty-reflected.jpg", alt: "Beauty Reflected, a lioness and a woman above water, on a round canvas", caption: "Beauty Reflected · a soul portrait", width: 1600, height: 1600 },
     questions: COUPLE_QUESTIONS,
   },
 };

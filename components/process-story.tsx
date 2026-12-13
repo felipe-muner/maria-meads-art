@@ -14,20 +14,30 @@ export function ProcessStory() {
   const steps = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
-    // A thin band a little below the middle of the screen: the step crossing it is the one being read.
-    // On phones that is just under the pinned picture.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const i = steps.current.findIndex((el) => el === entry.target);
-          if (entry.isIntersecting) setActive(i);
-          else if (i === 0 && entry.boundingClientRect.top > (entry.rootBounds?.bottom ?? 0)) setActive(-1);
-        }
-      },
-      { rootMargin: "-58% 0px -36% 0px" },
-    );
-    for (const el of steps.current) if (el) observer.observe(el);
-    return () => observer.disconnect();
+    // The step that has crossed a line a little below the middle of the screen is the one being read
+    // (on phones that is just under the pinned picture). Worked out from where the steps are, so a
+    // jump straight to the section, from the menu for example, still shows the right picture.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.61;
+      let next = -1;
+      steps.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= line) next = i;
+      });
+      setActive(next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const frames = [
@@ -40,19 +50,25 @@ export function ProcessStory() {
     <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
       {/* The pinned picture. On phones it sits on top and the steps pass underneath it. */}
       <div className="sticky top-16 z-10 -mx-5 self-start bg-[#160f1a] px-5 pb-5 pt-3 sm:-mx-8 sm:px-8 lg:order-2 lg:top-24 lg:mx-0 lg:bg-transparent lg:p-0">
-        <div className="relative h-[44svh] overflow-hidden rounded-2xl lg:h-[calc(100svh-8rem)]">
+        <div className="relative h-[44svh] overflow-hidden rounded-2xl bg-[#1a131e] lg:h-[calc(100svh-8rem)]">
           {frames.map((f, i) => (
-            <Image
-              key={i}
-              src={f.src}
-              alt={i === shown ? f.alt : ""}
+            <div
+              key={f.src}
               aria-hidden={i !== shown}
-              fill
-              sizes="(min-width: 1024px) 45vw, 92vw"
-              className={`object-cover transition-[opacity,transform] duration-[1100ms] ease-out motion-reduce:transition-none ${
+              className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-out motion-reduce:transition-none ${
                 i === shown ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"
               }`}
-            />
+            >
+              {/* Phones: the whole painting, over a soft blurred copy of itself (same file, no extra download). */}
+              <Image src={f.src} alt="" fill sizes="92vw" className="scale-110 object-cover opacity-50 blur-2xl lg:hidden" />
+              <Image
+                src={f.src}
+                alt={i === shown ? f.alt : ""}
+                fill
+                sizes="(min-width: 1024px) 45vw, 92vw"
+                className="object-contain lg:object-cover"
+              />
+            </div>
           ))}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 to-transparent" />
           <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 sm:inset-x-5 sm:bottom-5">
@@ -71,7 +87,8 @@ export function ProcessStory() {
         </div>
       </div>
 
-      <ol className="lg:order-1">
+      {/* The top padding holds the main picture on screen for a moment before the first step lights up. */}
+      <ol className="pt-[8svh] lg:order-1 lg:pt-[70svh]">
         {PROCESS.map((p, i) => (
           <li
             key={p.step}

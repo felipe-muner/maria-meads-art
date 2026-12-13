@@ -23,6 +23,12 @@ To see it on your computer while you edit: `npm run dev`.
 2. In `content/site.ts`, copy one block inside `WORKS`, and change `slug`, `title`, `image`,
    `statement` and `aspect` (width divided by height of the picture).
 
+## Soul portrait pictures
+
+They live in `public/art/soul/`. In `content/site.ts`, `SOUL_PORTRAIT_COVER` is the main picture,
+`PROCESS` has one picture per step, and `SOUL_PORTRAIT_WALL` is the wall of more portraits under the
+steps (add a line with the picture's width and height to add one).
+
 The commission form has no server. It opens a WhatsApp chat with Maria (`ARTIST.whatsapp`) with
 the visitor's message already typed. If `ARTIST.whatsapp` is empty it opens an email when
 `ARTIST.email` is filled in, and otherwise copies the message and opens an Instagram chat.
