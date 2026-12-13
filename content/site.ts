@@ -118,7 +118,7 @@ export const WORKS: readonly Work[] = [
     title: "Emergence",
     series: "Visionary",
     medium: "Painting",
-    aspect: 0.8,
+    aspect: 0.675,
     image: "/art/visionary/emergence.jpg",
     statement:
       "The Seed of Life\nFrom the deepest dark, where silence sleeps, where ancient roots entwine beneath, a tiny seed begins to dream, of a distant light it’s never seen.\n\nHeld by the earth, by unseen hands, by endless webs beneath the land, a thousand lives in quiet communion, each one a part of something blooming.\n\nAnd so it reaches, breaks, and grows, through heavy earth, towards the unknown. Not knowing what the world may bring, Only the longing to become something.\n\nAnd aren’t we all these seeds of life? Born from darkness, seeking light. We bend, we break, we rise again, through seasons of both joy and pain.\n\nWe sprout, we grow, we intertwine, our roots entangled through space and time. We learn to flow, to trust, to bend, To bloom, to fall, to bloom again.\n\nAnd when our final petals fall, we give ourselves back to it all. Our bodies feed the roots below, our essence flows where new life grows.\n\nFor nothing here is truly lost, only transformed, whatever the cost. The earth receives what once was given, and life begins again, unwritten.\n\nSo from the darkness, towards the light, we dance our brief and beautiful lives. A thousand forms, one endless sea, of birth and death and eternity.\n\nAnd somewhere deep beneath it all, Another seed awaits the call. To break, to rise, to seek, to be, another breath of infinity. ♾️",
@@ -149,7 +149,7 @@ export const WORKS: readonly Work[] = [
     title: "Prayer for a New Earth",
     series: "Visionary",
     medium: "Work on paper",
-    aspect: 0.729,
+    aspect: 0.709,
     image: "/art/visionary/prayer-colour.jpg",
     statement:
       "For the star seeds, the shadow-walkers, the dreamers, and the ones quietly holding the vision while everything shifts. A portal for meditation, a fierce guardian for your altar, a silent daily vow to birth something kinder from the ashes of the old.",
@@ -176,7 +176,7 @@ export const WORKS: readonly Work[] = [
     title: "Heart of Roses",
     series: "Visionary",
     medium: "Painting",
-    aspect: 0.75,
+    aspect: 0.751,
     image: "/art/visionary/heart-of-roses.jpg",
     statement: "A woman crowned with red roses, serpents winding through her hair, holding a glowing heart.",
     photos: [{ src: "/art/visionary/heart-of-roses-held.jpg", alt: "A woman in a hat holding Heart of Roses on a wooden staircase" }],
