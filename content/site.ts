@@ -76,6 +76,7 @@ export const WORKS: readonly Work[] = [
     statement:
       "The power of music to move us, the ancient frequencies of love and unity running through our veins, fueling all of life and creation.",
     etsy: "https://www.etsy.com/listing/4418197281",
+    photos: [{ src: "/art/visionary/resonance-held.jpg", alt: "Maria holding Resonance on an outdoor staircase" }],
   },
   {
     slug: "balance",
@@ -256,11 +257,57 @@ export const WORKS: readonly Work[] = [
     title: "Prayer for a New Earth",
     series: "Visionary",
     medium: "Work on paper",
-    aspect: 0.75,
-    image: "/art/prayer.jpg",
+    aspect: 0.729,
+    image: "/art/visionary/prayer-colour.jpg",
     statement:
       "For the star seeds, the shadow-walkers, the dreamers, and the ones quietly holding the vision while everything shifts. A portal for meditation, a fierce guardian for your altar, a silent daily vow to birth something kinder from the ashes of the old.",
     etsy: "https://www.etsy.com/listing/4420912168",
+    photos: [
+      { src: "/art/visionary/prayer-framed.jpg", alt: "Prayer for a New Earth, framed in a room" },
+      { src: "/art/prayer.jpg", alt: "Prayer for a New Earth as black and white linework, before the colour" },
+    ],
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "heart-of-roses",
+    title: "Heart of Roses",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/heart-of-roses.jpg",
+    statement: "A woman crowned with red roses, serpents winding through her hair, holding a glowing heart.",
+    photos: [{ src: "/art/visionary/heart-of-roses-held.jpg", alt: "A woman in a hat holding Heart of Roses on a wooden staircase" }],
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "golden-serpent",
+    title: "Golden Serpent",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/golden-serpent.jpg",
+    statement: "A golden serpent coils through blossoms and flame, with a hummingbird, an open eye and a ribcage among the flowers.",
+    photos: [{ src: "/art/visionary/golden-serpent-paper.jpg", alt: "Golden Serpent photographed on white" }],
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "forest-moon",
+    title: "Forest Moon",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.75,
+    image: "/art/visionary/moon-forest.jpg",
+    statement: "Women in white hold up glowing lights by a forest river, under a full moon that pours down like a waterfall.",
+  },
+  // Working title: change it to the real name.
+  {
+    slug: "holding-the-earth",
+    title: "Holding the Earth",
+    series: "Visionary",
+    medium: "Painting",
+    aspect: 0.8,
+    image: "/art/visionary/holding-the-earth.jpg",
+    statement: "Two mirrored figures cradle the Earth in their hands, beneath an open eye and wings of light.",
   },
   {
     slug: "dragon-tiger",

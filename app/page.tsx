@@ -232,12 +232,12 @@ function SoulPortraits() {
           kicker="Soul portraits"
           title={
             <>
-              Not your face.
+              Your essence.
               <br />
-              <em className="text-[#e9b44c]">The weather inside it.</em>
+              <em className="text-[#e9b44c]">Translated into art.</em>
             </>
           }
-          aside="A soul portrait starts with a conversation, not a sitting. The animals that keep appearing in your life, the landscapes where you feel most yourself, the chapter you are closing: they become the composition."
+          aside="Through ten meaningful questions, I explore your inner world and intuitively transform your answers into a unique painting, rich in symbolism and personal meaning. A reflection of your soul, or a heartfelt gift for someone you love."
         />
         <div className="mt-10 lg:mt-16">
           <ProcessStory />
