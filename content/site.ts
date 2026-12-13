@@ -281,16 +281,6 @@ export const WORKS: readonly Work[] = [
     statement: "A soul portrait painted by hand across the back of a denim jacket: a rising sun, a butterfly and a lotus, to wear close.",
   },
   {
-    slug: "saraswati",
-    title: "Saraswati",
-    series: "Visionary",
-    medium: "Painting",
-    aspect: 0.8,
-    image: "/art/saraswati.jpg",
-    statement: "The goddess of knowledge, music and the arts, seated on her lotus with the veena and her swan.",
-    etsy: "https://www.etsy.com/listing/4589042398",
-  },
-  {
     slug: "soundscape",
     title: "Soundscape",
     series: "Visionary",
@@ -446,7 +436,7 @@ export const WORKS: readonly Work[] = [
 ];
 
 /** The paintings visitors can paint at the top of the page, in order. */
-const HERO_SLUGS = ["resonance", "balance", "sacred-whispers", "gentle-earthling", "elemental", "saraswati", "sword-of-discernment"];
+const HERO_SLUGS = ["resonance", "balance", "sacred-whispers", "gentle-earthling", "elemental", "sword-of-discernment"];
 
 export const HERO_WORKS: readonly Work[] = HERO_SLUGS.map((slug) => WORKS.find((w) => w.slug === slug)).filter(
   (w): w is Work => w !== undefined,
