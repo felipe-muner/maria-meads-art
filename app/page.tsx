@@ -211,10 +211,10 @@ function Works() {
           kicker="The works"
           title={
             <>
-              Paintings that <em className="text-[#e9b44c]">listen back.</em>
+              Art that speaks <em className="text-[#e9b44c]">to the soul.</em>
             </>
           }
-          aside="Paintings on canvas and paper, round canvases, and denim painted by hand. Tap any work for its story."
+          aside="A collection of visions brought to life through colour, symbolism and imagination. Inspired by the natural world, the unseen and the depths of the human experience."
         />
         <div className="mt-12">
           <WorksGrid />
