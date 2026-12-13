@@ -559,8 +559,7 @@ export const OBJECTS = [
 ] as const;
 
 export const ABOUT = [
-  "Maria Meads is a visionary painter. Her canvases are built slowly, layer over layer, into luminous worlds where lions and whales and meditating figures share one breath.",
-  "She works across three threads: visionary canvases from her own inner weather, soul portraits, and wearable art for the ones who want to carry colour into the night.",
+  "I’m Maria, a visionary artist with a curious mind and a free spirit. I’ve spent the past 13 years travelling the world, following my heart and finding inspiration in different cultures, people and ways of living. I’ve always been drawn to a life beyond the conventional, where freedom, creativity and exploration come first. My art is a reflection of this journey, carrying pieces of the places I’ve been, the things I’ve experienced and the person I’ve become along the way.",
 ] as const;
 
 export const STUDIO_GALLERY = [

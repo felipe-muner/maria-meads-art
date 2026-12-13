@@ -374,7 +374,7 @@ function About() {
               kicker="About the artist"
               title={
                 <>
-                  Creatrix, <em className="text-[#e9b44c]">colourist,</em> keeper of symbols.
+                  Creating art, <em className="text-[#e9b44c]">exploring life.</em>
                 </>
               }
             />
