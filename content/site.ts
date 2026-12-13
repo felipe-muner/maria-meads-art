@@ -180,15 +180,14 @@ export const WORKS: readonly Work[] = [
     image: "/art/soul/most-alive-scroll.jpg",
     statement: "A beach at sunset inside a ring of palm leaves and frangipani, with a double spiral rising through it and the words above and below.",
   },
-  // Working title: change it to the real name.
   {
-    slug: "owl-and-waterfall",
-    title: "Owl and Waterfall",
+    slug: "call-to-the-wild",
+    title: "Call to the Wild",
     series: "Soul portraits",
     medium: "Painting on handmade paper, wooden hanger",
     aspect: 0.75,
-    image: "/art/soul/waterfall-scroll.jpg",
-    statement: "A barn owl spreads its wings beneath a waterfall and the moon, with two wolves howling at its feet.",
+    image: "/art/soul/call-to-the-wild.jpg",
+    statement: "When the feminine awakens to her true essence, she becomes connected to an ancient kind of wisdom.",
   },
   // Working title: change it to the real name.
   {
