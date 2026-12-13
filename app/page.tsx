@@ -6,6 +6,7 @@ import { HeroStage } from "@/components/hero-stage";
 import { PinnedHero } from "@/components/pinned-hero";
 import { ProcessStory } from "@/components/process-story";
 import { InstagramIcon } from "@/components/instagram-icon";
+import { MobileMenu } from "@/components/mobile-menu";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
 import { WearableRail } from "@/components/wearable-rail";
@@ -28,6 +29,7 @@ const NAV = [
   { href: "#works", label: "Works" },
   { href: "#portraits", label: "Soul portraits" },
   { href: "#wearable", label: "Wearable" },
+  { href: "#testimonials", label: "Testimonials" },
   { href: "#prints", label: "Prints" },
   { href: "#about", label: "About" },
 ] as const;
@@ -96,24 +98,28 @@ function Nav() {
       {/* A thin line in her colours that fills as you read down the page (.scroll-progress in globals.css). */}
       <div aria-hidden className={`scroll-progress absolute inset-x-0 -bottom-px h-[2px] ${SPECTRUM}`} />
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#top" className="flex items-center gap-3">
-          <Logo priority />
-          <span className="font-display text-xl leading-none tracking-wide">{ARTIST.name}</span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 lg:inline">Visionary art</span>
+        <a href="#top" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <Logo priority className="size-9 sm:size-10" />
+          <span className="font-display whitespace-nowrap text-lg leading-none tracking-wide sm:text-xl">{ARTIST.name}</span>
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 xl:inline">Visionary art</span>
         </a>
-        <nav className="hidden items-center gap-7 md:flex">
+        {/* Computers: the sections in the header. Phones and tablets: the menu button (MobileMenu). */}
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-7">
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className="text-[15px] text-white/65 transition-colors hover:text-[#e9b44c]">
               {item.label}
             </a>
           ))}
         </nav>
-        <CommissionLink
-          start={{ type: "Soul portrait" }}
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#e9b44c] px-4 text-sm font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9]"
-        >
-          Commission <ArrowRight className="size-4" />
-        </CommissionLink>
+        <div className="flex shrink-0 items-center gap-2">
+          <CommissionLink
+            start={{ type: "Soul portrait" }}
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#e9b44c] px-3.5 text-sm font-semibold text-[#120d14] transition-colors hover:bg-[#f3ead9] sm:px-4"
+          >
+            Commission <ArrowRight className="hidden size-4 sm:block" />
+          </CommissionLink>
+          <MobileMenu items={NAV} instagram={ARTIST.instagram} handle={ARTIST.handle} />
+        </div>
       </div>
     </header>
   );
