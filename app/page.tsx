@@ -8,6 +8,7 @@ import { ProcessStory } from "@/components/process-story";
 import { InstagramIcon } from "@/components/instagram-icon";
 import { Reveal } from "@/components/reveal";
 import { whatsappLink } from "@/components/whatsapp";
+import { WearableRail } from "@/components/wearable-rail";
 import { WorksGrid } from "@/components/works-grid";
 import { ABOUT, ARTIST, COLLECTORS, FAQ, HERO, OBJECTS, PRINTS, SOUL_PORTRAIT_ASK, STUDIO_GALLERY, WORKS } from "@/content/site";
 
@@ -265,9 +266,8 @@ function SoulPortraits() {
 }
 
 function Wearable() {
-  const pieces = WORKS.filter((w) => w.series === "Wearable art");
   return (
-    <section id="wearable" className="scroll-mt-16 border-t border-white/[0.07] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+    <section id="wearable" className="scroll-mt-16 overflow-x-clip border-t border-white/[0.07] px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-[1440px]">
         <SectionHead
           kicker="Wearable art"
@@ -278,31 +278,9 @@ function Wearable() {
           }
           aside="One-of-one denim, painted and embellished by hand. Choose a finished piece or have one painted with your own design."
         />
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
-          {pieces.map((w, i) => (
-            <Reveal key={w.slug} delay={i * 90}>
-              <a
-                href={w.etsy ?? "#commission"}
-                {...(w.etsy ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group relative block aspect-[2/3] overflow-hidden rounded-2xl bg-[#1a131e]"
-              >
-                <Image
-                  src={w.image}
-                  alt={`${w.title} — ${w.medium}`}
-                  fill
-                  sizes="(min-width: 640px) 31vw, 92vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#120d14]/90 via-transparent to-transparent" />
-                <div className="absolute inset-x-5 bottom-5">
-                  <h3 className="font-display text-3xl leading-none">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{w.medium}</p>
-                  {w.size && <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e9b44c]">{w.size}</p>}
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mt-12">
+          <WearableRail />
+        </Reveal>
         <Reveal delay={120} className="mt-10 flex flex-wrap items-center gap-4">
           <CommissionLink
             start={{ type: "Hand-painted denim", note: "I'd like a jacket painted with my own design." }}
